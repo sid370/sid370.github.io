@@ -54,12 +54,12 @@ const ahrefsEnabled = isProduction && site.analytics.ahrefs.enabled && site.anal
   <meta name="twitter:image" content={socialImage} />
   <meta name="twitter:image:alt" content={imageAlt} />
   <title>{title}</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/orbit.svg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/orbit-adaptive.svg" />
   <StructuredData title={title} description={description} canonical={canonical} />
 </head>
 <body data-analytics={ahrefsEnabled ? 'ahrefs' : 'off'}>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><a class="site-brand" href="/#main" aria-label="Siddhant Tiwary, home"><img class="brand-mark" src="/assets/orbit.svg" alt="" width="49" height="50" /><span>Siddhant<br />Tiwary</span></a><nav class="site-nav" aria-label="Primary"><a href="/#blogs">Writing</a><a href="/#projects">Experiments</a><a href="/#about">About</a><a href="/#connect">Contact</a></nav></header>
+  <header class="site-header"><a class="site-brand" href="/#main" aria-label="Siddhant Tiwary, home"><img class="brand-mark" src="/assets/orbit-adaptive.svg" alt="" width="49" height="50" /><span>Siddhant<br />Tiwary</span></a><nav class="site-nav" aria-label="Primary"><a href="/#blogs">Writing</a><a href="/#projects">Experiments</a><a href="/#about">About</a><a href="/#connect">Contact</a></nav></header>
   <main id="main"><slot /></main>
   <footer class="site-footer page-wrap"><a href="/#main">Back to top</a><p>Siddhant Tiwary</p></footer>
   <Analytics />

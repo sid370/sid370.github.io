@@ -56,6 +56,8 @@ bun run check:site
 - `public/assets/og-image.png`: 1200 × 630 share card; its renderer is `scripts/generate_share_card.py` (Pillow and macOS Georgia/Arial fonts).
 - `public/`: favicon, share card, optional `llms.txt` identity/work index, custom-domain CNAME, `.nojekyll`, and existing verification file.
 
+The homepage, 404 page, and game follow the browser’s light/dark preference automatically. Semantic colour tokens cover text, diagrams, controls, and game states; the Orbit SVG adapts too. There is no saved theme override. For development-only visual QA, append `?theme-preview=light` or `?theme-preview=dark` to either local page. That preview script is excluded from builds.
+
 The page uses system fonts and code-drawn illustrations. The selected Split layout pairs reading chapters with a sticky visual stage on suitable screens. Mobile, short windows, and browsers without JavaScript retain inline figures; reduced motion removes transitions. Contact links and expandable sections use native HTML. Harness Decoded remains in planning.
 
 **bing bong** is published at `/bing-bong/` and linked from the homepage. Its Tabletop layout supports angle and equation modes, three difficulties, retries, and shareable challenge links. Gameplay runs entirely in the browser. Existing site analytics load in production; detailed game events stay in a bounded in-memory debug buffer and are not sent to an analytics service. The original development sandbox and its discarded previews remain outside the published source.

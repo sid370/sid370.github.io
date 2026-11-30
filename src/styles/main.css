@@ -1,4 +1,7 @@
+/* Unsupported browsers retain the light palette and native controls.
+   Supported browsers follow the system; an explicit color-scheme also works. */
 :root {
+  color-scheme:light;
   --paper:#f8f9fc;
   --white:#fff;
   --ink:#17263b;
@@ -9,9 +12,77 @@
   --soft-blue:#e7edff;
   --peach:#ffd9c8;
   --mint:#d7ede0;
+  --button-bg:#264de2;
+  --button-hover:#1735a4;
+  --button-ink:#fff;
+  --inverse-bg:#17263b;
+  --inverse-ink:#fff;
+  --inverse-line:transparent;
+  --inverse-detail:#dce4fa;
+  --prompt:#aebdff;
+  --meta-divider:#576374;
+  --stage-shadow:#17263b06;
+  --diagram-line:#7a8ba9;
+  --mint-border:#6b8976;
+  --blue-border:#7185b6;
+  --peach-border:#9e705c;
+  --stale-bg:#fff3ed;
+  --stale-ink:#7e5f50;
+  --memory-ink:#3d5d4b;
+  --warning-ink:#78503c;
+  --retry-bg:#fff0e8;
+  --contact-border:#cfd8ef;
+  --art-border:#8492ad;
+  --art-trace:#7185a9;
+  --art-guide:#8492ad;
+  --art-target:#50795f;
   --serif:Georgia,'Times New Roman',serif;
   --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif
 }
+@supports (color:light-dark(white,black)) {
+  :root {
+    color-scheme:light dark;
+    --paper:light-dark(#f8f9fc,#101722);
+    --white:light-dark(#fff,#182233);
+    --ink:light-dark(#17263b,#eef2f8);
+    --muted:light-dark(#576374,#b7c2d2);
+    --blue:light-dark(#264de2,#9fb5ff);
+    --deep:light-dark(#1735a4,#b4c5ff);
+    --line:light-dark(#d8dde7,#36475e);
+    --soft-blue:light-dark(#e7edff,#222f4c);
+    --peach:light-dark(#ffd9c8,#432d25);
+    --mint:light-dark(#d7ede0,#193b31);
+    --button-bg:light-dark(#264de2,#9fb5ff);
+    --button-hover:light-dark(#1735a4,#bfd0ff);
+    --button-ink:light-dark(#fff,#101722);
+    --inverse-bg:light-dark(#17263b,#0b111b);
+    --inverse-ink:light-dark(#fff,#eef2f8);
+    --inverse-line:light-dark(transparent,#7185a2);
+    --inverse-detail:light-dark(#dce4fa,#b7c2d2);
+    --prompt:light-dark(#aebdff,#9fb5ff);
+    --meta-divider:light-dark(#576374,#b7c2d2);
+    --stage-shadow:light-dark(#17263b06,#00000029);
+    --diagram-line:light-dark(#7a8ba9,#7185a2);
+    --mint-border:light-dark(#6b8976,#6d9c82);
+    --blue-border:light-dark(#7185b6,#718bbd);
+    --peach-border:light-dark(#9e705c,#b2846d);
+    --stale-bg:light-dark(#fff3ed,#432d25);
+    --stale-ink:light-dark(#7e5f50,#e9bda7);
+    --memory-ink:light-dark(#3d5d4b,#aedac1);
+    --warning-ink:light-dark(#78503c,#e9bda7);
+    --retry-bg:light-dark(#fff0e8,#432d25);
+    --contact-border:light-dark(#cfd8ef,#455a80);
+    --art-border:light-dark(#8492ad,#7185a2);
+    --art-trace:light-dark(#7185a9,#8fa8d0);
+    --art-guide:light-dark(#8492ad,#7185a2);
+    --art-target:light-dark(#50795f,#a2d8b7);
+  }
+}
+
+/* WCAG sRGB palette audit: normal text minima are 4.65:1 in light mode
+   (muted/peach) and 6.67:1 in dark mode (blue/soft-blue). Diagram/focus
+   minima are 3.13:1 (mint border/mint) and 3.88:1 (blue border/soft-blue).
+   Quiet section dividers and shadows are decorative, not state indicators. */
 * {
   box-sizing:border-box
 }
@@ -35,7 +106,7 @@ a {
 a:hover {
   color:var(--blue)
 }
-a:focus-visible,summary:focus-visible {
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible {
   outline:3px solid var(--blue);
   outline-offset:5px;
   border-radius:2px
@@ -90,8 +161,8 @@ svg {
   left:1rem;
   z-index:100;
   padding:10px 15px;
-  background:var(--ink);
-  color:white
+  background:var(--inverse-bg);
+  color:var(--inverse-ink)
 }
 .skip-link:focus {
   top:1rem
@@ -234,7 +305,7 @@ svg {
 }
 .meta span {
   padding-inline:7px;
-  color:#8290a4
+  color:var(--meta-divider)
 }
 .chapter h2 {
   font-size:clamp(2.2rem,3.25vw,3.2rem);
@@ -263,22 +334,22 @@ svg {
   margin-top:28px
 }
 .button {
-  background:var(--blue);
-  color:white;
+  background:var(--button-bg);
+  color:var(--button-ink);
   text-decoration:none;
   font-size:.9rem;
   font-weight:600;
   padding:12px 20px;
-  border:1px solid var(--blue);
+  border:1px solid var(--button-bg);
   border-radius:5px;
   display:inline-flex;
   align-items:center;
   min-height:48px
 }
 .button:hover {
-  background:var(--deep);
-  border-color:var(--deep);
-  color:white
+  background:var(--button-hover);
+  border-color:var(--button-hover);
+  color:var(--button-ink)
 }
 .project-note {
   border-left:3px solid var(--blue);
@@ -401,7 +472,7 @@ svg {
   background:var(--white);
   border-radius:14px;
   overflow:hidden;
-  box-shadow:0 12px 36px #17263b06
+  box-shadow:0 12px 36px var(--stage-shadow)
 }
 .stage-status {
   display:flex;
@@ -420,7 +491,7 @@ svg {
   border-radius:50%
 }
 .chapter-visual {
-  background:white;
+  background:var(--white);
   border:1px solid var(--line);
   border-radius:12px;
   padding:30px;
@@ -480,7 +551,7 @@ svg {
   }
 }
 .sandbox-diagram {
-  border:1px solid #a8b5cd;
+  border:1px solid var(--diagram-line);
   background:var(--paper);
   border-radius:11px;
   margin-top:27px;
@@ -498,7 +569,7 @@ svg {
   margin-top:13px
 }
 .host-access span {
-  background:white;
+  background:var(--white);
   padding:3px 12px;
   border:1px solid var(--line);
   border-radius:4px
@@ -521,14 +592,14 @@ svg {
   margin-top:16px;
   padding:13px 11px;
   border-radius:5px;
-  background:var(--ink);
-  color:white;
+  background:var(--inverse-bg);
+  color:var(--inverse-ink);
   font-size:.8rem
 }
 .prompt {
   font-family:monospace;
   font-size:1.5rem;
-  color:#aebdff
+  color:var(--prompt)
 }
 .allowed-label {
   font-size:.72rem;
@@ -543,7 +614,7 @@ svg {
   justify-content:space-between;
   align-items:center;
   padding:14px 18px;
-  border:1px solid #abc4b5;
+  border:1px solid var(--mint-border);
   background:var(--mint);
   border-radius:6px;
   font-size:.82rem
@@ -556,7 +627,7 @@ svg {
 .cache-path {
   height:29px;
   width:1px;
-  background:#afbacb;
+  background:var(--diagram-line);
   margin:auto
 }
 .cache-comparison {
@@ -591,17 +662,17 @@ svg {
   color:var(--muted)
 }
 .cache-card.stale {
-  background:#fff3ed;
-  border-color:#e5c6b8
+  background:var(--stale-bg);
+  border-color:var(--peach-border)
 }
 .cache-card.stale strong {
   text-decoration:line-through;
   text-decoration-thickness:1px;
-  color:#7e5f50
+  color:var(--stale-ink)
 }
 .cache-card.fresh {
   background:var(--soft-blue);
-  border-color:#b9c7f2
+  border-color:var(--blue-border)
 }
 .cache-card.fresh strong {
   color:var(--deep)
@@ -626,7 +697,7 @@ svg {
   position:absolute;
   inset:0;
   fill:none;
-  stroke:#b3c0dc;
+  stroke:var(--diagram-line);
   stroke-width:1.5;
   stroke-dasharray:5 6
 }
@@ -640,7 +711,7 @@ svg {
   width:31%;
   min-height:94px;
   border-radius:11px;
-  border:1px solid #b9c7f2;
+  border:1px solid var(--blue-border);
   background:var(--soft-blue)
 }
 .persona-a {
@@ -649,7 +720,7 @@ svg {
 .persona-b {
   right:0;
   background:var(--peach);
-  border-color:#e6baa4
+  border-color:var(--peach-border)
 }
 .persona span,.persona small {
   font-size:.69rem
@@ -671,10 +742,10 @@ svg {
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  background:var(--ink);
+  background:var(--inverse-bg);
   border-radius:50%;
   aspect-ratio:1.3;
-  color:white
+  color:var(--inverse-ink)
 }
 .feed-center strong {
   font-family:var(--serif);
@@ -684,14 +755,14 @@ svg {
 }
 .feed-center span {
   font-size:.67rem;
-  color:#dce4fa
+  color:var(--inverse-detail)
 }
 .feed-memory {
   position:absolute;
   bottom:0;
   left:25%;
   width:50%;
-  border:1px solid #b1cdbd;
+  border:1px solid var(--mint-border);
   background:var(--mint);
   border-radius:8px;
   padding:9px;
@@ -701,7 +772,7 @@ svg {
 }
 .feed-memory span {
   font-size:.69rem;
-  color:#3d5d4b
+  color:var(--memory-ink)
 }
 .feed-memory strong {
   font-family:var(--serif);
@@ -735,20 +806,20 @@ svg {
   display:block;
   width:1px;
   height:22px;
-  background:#b4bed0;
+  background:var(--diagram-line);
   margin-left:24px
 }
 .response-lost {
   font-size:.73rem;
-  color:#78503c;
+  color:var(--warning-ink);
   display:block;
   padding:9px 0 9px 24px;
-  border-left:1px dashed #d1997f;
+  border-left:1px dashed var(--peach-border);
   margin-left:24px
 }
 .retry-step {
-  border-color:#e3baa7;
-  background:#fff0e8
+  border-color:var(--peach-border);
+  background:var(--retry-bg)
 }
 .retry-step strong {
   font-family:var(--serif);
@@ -757,7 +828,7 @@ svg {
 }
 .work-ladder {
   margin-top:22px;
-  border-left:1px solid #bdc9dd;
+  border-left:1px solid var(--diagram-line);
   margin-left:5px
 }
 .work-ladder>div {
@@ -777,7 +848,7 @@ svg {
   top:20px;
   width:7px;
   height:7px;
-  border:1px solid #95a9cd;
+  border:1px solid var(--diagram-line);
   background:var(--paper);
   border-radius:50%
 }
@@ -804,7 +875,7 @@ svg {
 }
 .contact {
   background:var(--soft-blue);
-  border-top:1px solid #cfd8ef;
+  border-top:1px solid var(--contact-border);
   margin-top:25px;
   padding-block:65px
 }
@@ -825,7 +896,7 @@ svg {
 .email-link {
   font-size:clamp(.95rem,1.65vw,1.35rem);
   text-decoration:none;
-  border-bottom:1px solid #a2b3df;
+  border-bottom:1px solid var(--blue-border);
   padding-bottom:5px;
   overflow-wrap:anywhere
 }
@@ -1427,4 +1498,39 @@ html:not(.is-enhanced) .chapter>p:not(.eyebrow):not(.meta) {
     gap:0 16px;
     justify-content:end;
   }
+}
+
+/* Keep dark inset diagrams legible without changing their light geometry. */
+.command,.feed-center {
+  box-shadow:inset 0 0 0 1px var(--inverse-line)
+}
+.skip-link:hover,.skip-link:focus-visible {
+  color:var(--inverse-ink)
+}
+.game-art .art-board {
+  fill:var(--white);
+  stroke:var(--art-border)
+}
+.game-art .art-trace {
+  stroke:var(--art-trace)
+}
+.game-art .art-target {
+  fill:var(--mint);
+  stroke:var(--art-target)
+}
+.game-art .art-target-center {
+  fill:var(--art-target)
+}
+.game-art .art-guide {
+  stroke:var(--art-guide)
+}
+.game-art .art-paddle {
+  fill:var(--blue)
+}
+.game-art .art-launcher {
+  fill:var(--soft-blue);
+  stroke:var(--blue)
+}
+.game-art .art-ball {
+  fill:var(--ink)
 }

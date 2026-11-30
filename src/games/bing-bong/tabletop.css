@@ -1,6 +1,4 @@
 :root{--paper:#f8f9fc;--ink:#17263b;--muted:#576374;--blue:#264de2;--line:#d8dde7;--game-max-width:1040px;--board-height:370px;--blue-deep:#1735a4;--softblue:#e7edff}
-body[data-difficulty="medium"]{--game-max-width:1080px;--board-height:410px}
-body[data-difficulty="hard"]{--game-max-width:1120px;--board-height:450px}
 body{background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;font-family:var(--sans)}
 .topbar,main,footer{width:min(var(--game-max-width),calc(100% - 48px))}
 .topbar{padding:14px 0;border:0;font-size:14px}
@@ -23,6 +21,15 @@ main{padding-top:0}
 .difficulty-control button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .difficulty-control button:hover:enabled:not([aria-pressed="true"]),.mode-control button:hover:enabled:not([aria-pressed="true"]){background:#e7edff}
 .game-meta{padding:2px 22px 10px;background:none;border:0;font-size:14px;gap:12px}
+.difficulty-help{margin:0;padding:0 22px 10px;font-size:14px;line-height:1.5;color:var(--muted)}
+.game-meta{flex-wrap:wrap}
+.board-tip{flex:1 1 250px}
+.shot-meta{display:flex;align-items:center;justify-content:flex-end;gap:10px 14px;flex-wrap:wrap;margin-left:auto}
+.aim-timer{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap;padding:4px 9px;border:1px solid var(--line);border-radius:7px;background:var(--softblue);font-size:14px;color:var(--ink)}
+#aim-time{font-variant-numeric:tabular-nums;font-weight:650;min-width:2.5ch;text-align:right}
+#aim-clock-state{font-size:13px;color:var(--muted)}
+.aim-timer.urgent{background:var(--peach);border-color:#dba78d;color:#793c27}
+.paused-overlay>span{padding:0 18px;max-width:350px;text-align:center;font-size:14px;line-height:1.5;color:var(--muted)}
 .board-tip{margin-right:auto;color:var(--muted);font-size:14px}
 body[data-mode="equation"] .board-tip{visibility:hidden}
 #shots-label{font-weight:600;color:var(--ink)}
@@ -60,7 +67,7 @@ input[type="range"]{height:44px;margin:3px 0 0;accent-color:var(--blue)}
 .share-status{margin:0 4px;font-size:13px;min-height:0}.share-status:empty{display:none}
 .precision{margin:0 4px 8px;font-size:14px}.precision summary{min-height:44px;padding:11px 0}.precision-inner{padding-bottom:8px}
 footer{border-top:1px solid #d8dde7;padding:14px 0 20px;font-size:12px;color:#576374;align-items:center}
-.challenge-label{margin:0;font-size:12px}.challenge-label strong{font-weight:400;color:inherit}
+
 .equation-form{flex:0 0 260px;padding:0;border:0;background:transparent;width:260px;min-width:0;align-self:start}
 .equation-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
 .equation-kind-label{grid-column:1/-1;grid-template-columns:1fr 150px!important;align-items:center}
@@ -81,7 +88,7 @@ body[data-mode="equation"] .board-wrap{min-width:0}
 @media(max-width:650px){
  .topbar,main,footer{width:calc(100% - 24px)}.topbar{padding:3px 2px;font-size:13px;min-height:44px}.intro{display:flex;align-items:center;gap:12px;margin:5px 3px 13px}.intro h1{font-size:38px}.how-to{font-size:14px;line-height:1.4;max-width:172px}.game{border-radius:20px;box-shadow:0 5px 0 #e7edff}
  .settings-toolbar{padding:8px 10px;flex-wrap:wrap;gap:4px}.game-settings{gap:0}.mode-control{padding:2px}.mode-control button{min-width:72px;padding:6px 11px;font-size:14px}.difficulty-control{gap:0}.difficulty-control button{padding:6px 10px;min-width:61px;font-size:14px}
- .game-meta{padding:2px 13px 9px;font-size:13px}.board-tip{font-size:13px}.play-area{padding:0 8px;display:flex;flex-direction:column;gap:10px}.board-wrap{width:100%;max-width:none;flex:none;border-radius:12px}
+ .difficulty-help{padding:0 13px 9px;font-size:14px}.game-meta{padding:2px 13px 9px;font-size:13px;gap:6px 10px}.board-tip{font-size:13px;flex-basis:100%}.shot-meta{width:100%;justify-content:space-between;margin-left:0}.aim-timer{font-size:14px}body[data-mode="equation"] .board-tip{display:none}.paused-overlay{gap:10px}.paused-overlay>span{font-size:14px;max-width:300px}.play-area{padding:0 8px;display:flex;flex-direction:column;gap:10px}.board-wrap{width:100%;max-width:none;flex:none;border-radius:12px}
  .controls,body[data-mode="equation"] .controls{grid-template-columns:150px minmax(0,1fr);padding:12px 13px 8px;gap:8px 14px;align-items:center}.angle-step{width:44px;min-height:44px}.angle-row{gap:6px}.control-label{font-size:14px}.launch-control{grid-column:1/-1}.shoot{min-height:48px;border-radius:13px}.shoot-hint{display:none}.pause-button{grid-column:1/-1}
  .result-row{padding:6px 13px 12px;min-height:36px}.result-row p{font-size:14px}.result-row>span{font-size:12px;margin-top:2px}
  .under-game{margin:12px 3px 0}.secondary-actions{gap:15px;justify-content:space-between}.secondary-actions button{font-size:14px}.precision{margin:0 3px;font-size:14px}footer{font-size:12px;padding:10px 0 16px}

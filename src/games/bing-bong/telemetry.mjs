@@ -54,7 +54,7 @@ const schemas = {
   shot_fired: { shot, angle, x: number(-600, 600), y: number(-400, 400), speed, input, adjustments: count },
   shot_finished: {
     shot, result: choice('won', 'miss'),
-    reason: choice('target', 'missed-target', 'missed-bumper', 'time-limit'),
+    reason: choice('target', 'missed-target', 'missed-bumper', 'time-limit', 'aim-timeout'),
     closest: number(0, 2_000), bounces: number(0, 16, true),
   },
   round_finished: { result: choice('won', 'exhausted'), shots: shot },

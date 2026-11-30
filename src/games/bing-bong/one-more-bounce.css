@@ -15,8 +15,6 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
-body[data-difficulty="medium"] { --game-max-width: 1120px; --board-height: 600px; }
-body[data-difficulty="hard"] { --game-max-width: 1280px; --board-height: 720px; }
 button, input, select { font: inherit; }
 button { cursor: pointer; color: inherit; }
 a { color: inherit; text-underline-offset: 4px; }
@@ -43,8 +41,8 @@ main { padding-top: 31px; }
 .difficulty-control button:hover:enabled:not([aria-pressed="true"]), .mode-control button:hover:enabled:not([aria-pressed="true"]) { background: #edf1fc; }
 .difficulty-control button[aria-pressed="true"], .mode-control button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 .game-meta { display: flex; gap: 15px; align-items: center; padding: 12px 25px; border-bottom: 1px solid #d6deec; font-size: .875rem; background: #f1f4fc; }
-.challenge-label { margin-right: auto; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.challenge-label strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+
 .shots, #shots-label { flex-shrink: 0; }
 .shots { list-style: none; display: flex; gap: 7px; margin: 0; padding: 0; }
 .shots li { display: grid; place-items: center; border: 1px solid #b4c0d6; background: #fff; border-radius: 50%; width: 26px; height: 26px; font-size: .8rem; color: #61718d; }

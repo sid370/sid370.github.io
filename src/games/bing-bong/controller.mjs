@@ -1,4 +1,4 @@
-import { createRound, rotateBumper, moveBumperVertical, setEquationPose, poseFitsChallenge, setSpeed, launch, retry, tick, TICK, SPEED, SPEED_LIMITS } from './engine.mjs';
+import { createRound, rotateBumper, moveBumperVertical, setEquationPose, poseFitsChallenge, setSpeed, launch, retry, tick, advanceReady, AIM_TIME, TICK, SPEED, SPEED_LIMITS } from './engine.mjs';
 import { parseScalar, evaluateEquation, worldToCartesian } from './equations.mjs';
 import { track, setContext } from './telemetry.mjs';
 
@@ -19,6 +19,7 @@ let keyboardMoves = 0;
 let equationDirty = false;
 let equationDraft = null;
 let gridKey = '';
+let warnedAttempt = -1;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pathFor = points => points.length ? points.map((point, index) => `${index ? 'L' : 'M'}${point.x.toFixed(1)} ${point.y.toFixed(1)}`).join(' ') : '';
 const angleText = angle => `${Math.round(angle * 10) / 10}°`;
@@ -139,6 +140,7 @@ function sync() {
   const { bumper, challenge, phase, attempts } = round;
   const { world } = challenge;
   const equation = round.mode === 'equation';
+  const ready = phase === 'ready' && !paused;
   document.body.dataset.mode = round.mode;
   document.body.dataset.difficulty = challenge.difficulty;
   document.body.style.setProperty('--world-ratio', `${world.width} / ${world.height}`);
@@ -147,52 +149,84 @@ function sync() {
   $('#grid-background').setAttribute('height', world.height);
   $('#grid-background').setAttribute('fill', equation ? '#fafcff' : 'url(#grid)');
   $('#equation-form').hidden = !equation;
-  for (const field of document.querySelectorAll('#equation-form input, #equation-form select')) field.disabled = phase !== 'ready';
-  $('#equation-apply').disabled = phase !== 'ready' || !equationDirty || !equationDraft?.ok;
+  for (const field of document.querySelectorAll('#equation-form input, #equation-form select')) field.disabled = !ready;
+  $('#equation-apply').disabled = !ready || !equationDirty || !equationDraft?.ok;
   for (const button of document.querySelectorAll('button[data-mode]')) button.setAttribute('aria-pressed', String(button.dataset.mode === round.mode));
   $('#instructions').textContent = equation ? 'Write a line equation to place the paddle, then bounce the ball into the target.' : 'Bounce the ball into the target.';
   $('#keyboard-help').textContent = equation
     ? 'Set the equation and centre, then select Apply equation. Enter in a number field applies it. Focus the board and press Space or Enter to shoot.'
-    : 'A/D rotates by 5°. W/S moves the paddle up/down by 8 grid units. Hold Shift for 1° or 1-unit adjustments. You can also drag the rotation ring or use the buttons. With the paddle focused, arrow keys turn it. Space or Enter shoots.';
-  board.setAttribute('aria-label', equation ? 'Game board with Cartesian coordinates. Apply the equation, then use Space or Enter to shoot.' : 'Game board. Use A and D to rotate, W and S to move up or down, and Space or Enter to shoot.');
-  if ($('.board-tip')) $('.board-tip').textContent = 'A/D turn · W/S move';
-  $('#challenge-name').textContent = challenge.seed;
-  $('.challenge-label').title = `Puzzle ${challenge.seed}`;
-  $('#target').setAttribute('transform', `translate(${challenge.target.x} ${challenge.target.y})`);
+    : 'A/D or Left/Right rotates by 5°. W/S or Up/Down moves the paddle by 8 grid units. Hold Shift for 1° or 1-unit adjustments. You can also drag the rotation ring or use the buttons. Space or Enter shoots.';
+  board.setAttribute('aria-label', equation ? 'Game board with Cartesian coordinates. Apply the equation, then use Space or Enter to shoot.' : 'Game board. Use A/D or Left/Right to turn, W/S or Up/Down to move, and Space or Enter to shoot.');
+  if ($('.board-tip')) $('.board-tip').textContent = 'A/D or ←/→ turn · W/S or ↑/↓ move';
+  $('#difficulty-help').textContent = challenge.difficulty === 'hard'
+    ? `Hard: moving target. ${AIM_TIME} seconds to aim each shot; the clock stops during flight.`
+    : challenge.difficulty === 'medium' ? 'Medium: moving target. Take your time to aim.'
+      : 'Easy: stationary target. Take your time to aim.';
+  $('#speed-help').textContent = challenge.difficulty === 'easy'
+    ? 'Speed changes how quickly the ball travels, without changing the bounce path.'
+    : 'Speed changes how quickly the ball travels. With a moving target, arrival time matters.';
   const heading = Math.atan2(challenge.direction.y, challenge.direction.x) * 180 / Math.PI;
   $('#launcher').setAttribute('transform', `translate(${challenge.launcher.x} ${challenge.launcher.y}) rotate(${heading})`);
   $('#launch-line').setAttribute('d', `M${challenge.guide.start.x} ${challenge.guide.start.y}L${challenge.guide.end.x} ${challenge.guide.end.y}`);
   rotor.setAttribute('transform', `translate(${bumper.x} ${bumper.y})`);
-  rotor.setAttribute('aria-valuenow', Math.round(bumper.angle * 10) / 10);
-  rotor.setAttribute('aria-valuetext', `${Math.round(bumper.angle * 10) / 10} degrees`);
-  rotor.setAttribute('aria-disabled', String(equation || phase !== 'ready'));
-  rotor.setAttribute('tabindex', equation ? '-1' : '0');
+  rotor.setAttribute('aria-label', `Paddle: angle ${Math.round(bumper.angle * 10) / 10} degrees, height ${scalarText(worldToCartesian(bumper, world).y)}. Left and Right turn; Up and Down move.`);
+  rotor.setAttribute('aria-disabled', String(equation || !ready));
+  rotor.setAttribute('tabindex', equation || paused ? '-1' : '0');
   $('#bumper').setAttribute('transform', `rotate(${bumper.angle})`);
   $('#rotation-indicator').setAttribute('transform', `rotate(${bumper.angle})`);
   $('#angle-value').value = angleText(bumper.angle);
   if ($('#height-value')) $('#height-value').value = scalarText(worldToCartesian(bumper, world).y);
   $('#speed').value = round.speed;
   $('#speed-value').value = `${Number((round.speed / SPEED).toFixed(2))}×`;
-  for (const selector of ['#speed', '#rotate-left', '#rotate-right']) $(selector).disabled = phase !== 'ready';
-  for (const selector of ['#move-up', '#move-down']) if ($(selector)) $(selector).disabled = equation || phase !== 'ready';
+  for (const selector of ['#speed', '#rotate-left', '#rotate-right']) $(selector).disabled = !ready;
+  for (const selector of ['#move-up', '#move-down']) if ($(selector)) $(selector).disabled = equation || !ready;
   for (const button of document.querySelectorAll('[data-difficulty]')) {
     if (button.tagName === 'BUTTON') button.setAttribute('aria-pressed', String(button.dataset.difficulty === challenge.difficulty));
   }
-  $('#shoot').disabled = phase === 'flying' || (equation && phase === 'ready' && equationDirty);
+  $('#shoot').disabled = paused || phase === 'flying' || (equation && phase === 'ready' && equationDirty);
   $('#shoot').innerHTML = phase === 'flying' ? 'In the air…' : phase === 'won' ? 'Next puzzle' : phase === 'lost' ? 'Try again' : 'Take a shot <span aria-hidden="true">●</span>';
   $('#shots-label').textContent = phase === 'won' ? `Solved in ${attempts}` : `${3 - attempts} ${3 - attempts === 1 ? 'shot' : 'shots'} left`;
   [...document.querySelectorAll('.shots li')].forEach((item, index) => {
     item.classList.toggle('used', index < attempts);
     item.classList.toggle('winning', phase === 'won' && index === attempts - 1);
   });
-  $('#pause').hidden = phase !== 'flying';
+  $('#pause').hidden = phase !== 'ready' && phase !== 'flying';
   $('#pause').textContent = paused ? 'Resume' : 'Pause';
   $('#paused-overlay').hidden = !paused;
-  board.classList.toggle('flying', phase !== 'ready');
+  $('#resume').textContent = phase === 'flying' ? 'Resume shot' : 'Resume game';
+  $('#pause-detail').textContent = challenge.difficulty === 'hard'
+    ? 'Target movement and aiming time are paused.' : challenge.difficulty === 'medium'
+      ? 'Target movement is paused.' : 'Resume when you’re ready.';
+  board.classList.toggle('flying', !ready);
   $('.board-wrap').classList.toggle('won', phase === 'won');
   $('#trace-label').hidden = round.previousTrace.length === 0;
   renderGrid();
   renderBall();
+  renderTarget();
+  renderTimer();
+}
+
+function renderTarget() {
+  $('#target').setAttribute('transform', `translate(${round.target.x} ${round.target.y})`);
+}
+
+function renderTimer() {
+  const timer = $('#aim-timer');
+  const timed = round.aimTimeLeft !== null;
+  timer.hidden = !timed;
+  if (!timed) return;
+  const active = round.phase === 'ready' || round.phase === 'flying';
+  const seconds = Math.ceil(Math.max(0, round.aimTimeLeft));
+  const value = active ? `${seconds}s` : '—';
+  const state = paused ? ' · paused' : round.phase === 'flying' ? ' · in flight' : '';
+  // The timer is deliberately not live. Only its whole seconds change in the DOM.
+  if ($('#aim-time').textContent !== value) $('#aim-time').textContent = value;
+  if ($('#aim-clock-state').textContent !== state) $('#aim-clock-state').textContent = state;
+  timer.classList.toggle('urgent', round.phase === 'ready' && !paused && seconds <= 5);
+  if (round.phase === 'ready' && !paused && seconds <= 5 && warnedAttempt !== round.attempts) {
+    warnedAttempt = round.attempts;
+    setMessage('5 seconds left to take this shot.');
+  }
 }
 
 function renderBall() {
@@ -205,6 +239,7 @@ function renderBall() {
 }
 
 function turnTo(angle) {
+  if (paused) return false;
   if (!rotateBumper(round, angle)) return false;
   adjustments += 1;
   sync();
@@ -212,7 +247,7 @@ function turnTo(angle) {
 }
 
 function moveBy(delta) {
-  if (round.mode !== 'angle' || round.phase !== 'ready') return false;
+  if (paused || round.mode !== 'angle' || round.phase !== 'ready') return false;
   endPointer();
   if (!moveBumperVertical(round, delta)) {
     setMessage('Can’t move further here.');
@@ -248,12 +283,14 @@ function startMeasurement(reason) {
 }
 
 function shoot(input = 'button') {
+  if (paused) return;
   if (round.phase === 'lost') {
     track('continue_clicked', { action: 'retry', preceding_outcome: 'lost' });
     retry(round);
     paused = false;
     accumulator = 0;
     lastTime = 0;
+    warnedAttempt = -1;
     startMeasurement('retry');
     setMessage(round.mode === 'equation' ? 'Tweak the equation and try again.' : 'Try another angle or position.');
     sync();
@@ -280,7 +317,9 @@ function finished() {
     setMessage(round.attempts === 1 ? 'You got it on your first try!' : 'Got it!', 'success');
   } else if (round.phase === 'lost') {
     track('round_finished', { result: 'exhausted', shots: round.attempts });
-    setMessage('Not quite. Want another go?', 'exhausted');
+    setMessage(round.reason === 'aim-timeout' ? 'Time’s up. All three shots are used. Try again.' : 'Not quite. Want another go?', 'exhausted');
+  } else if (round.reason === 'aim-timeout') {
+    setMessage(`Time’s up — that shot is used. You have ${AIM_TIME} seconds for the next one.`);
   } else if (round.reason === 'missed-bumper') {
     setMessage('The ball missed the paddle. Try a different angle or position.');
   } else if (round.closest < 65) {
@@ -292,16 +331,30 @@ function finished() {
 }
 
 function frame(time) {
-  if (round.phase === 'flying' && !paused && !document.hidden) {
+  if ((round.phase === 'ready' || round.phase === 'flying') && !paused && !document.hidden) {
     if (!lastTime) lastTime = time;
-    accumulator += Math.min((time - lastTime) / 1000, 0.08);
+    const elapsed = Math.max(0, (time - lastTime) / 1000);
     lastTime = time;
-    while (accumulator >= TICK && round.phase === 'flying') {
-      tick(round);
-      accumulator -= TICK;
+    if (round.phase === 'ready') {
+      // Aim time follows active elapsed time; it must not slow down with frame rate.
+      if (advanceReady(round, elapsed)) {
+        endPointer();
+        finished();
+      }
+    } else {
+      accumulator += Math.min(elapsed, 0.08);
+      while (accumulator >= TICK && round.phase === 'flying') {
+        tick(round);
+        accumulator -= TICK;
+      }
+      renderBall();
+      if (round.phase !== 'flying') {
+        accumulator = 0;
+        finished();
+      }
     }
-    renderBall();
-    if (round.phase !== 'flying') finished();
+    renderTarget();
+    renderTimer();
   } else {
     lastTime = 0;
   }
@@ -309,10 +362,13 @@ function frame(time) {
 }
 
 function setPaused(value) {
-  if (round.phase !== 'flying') return;
+  if ((round.phase !== 'ready' && round.phase !== 'flying') || paused === value) return;
+  endPointer();
   paused = value;
   lastTime = 0;
   accumulator = 0;
+  setMessage(paused ? 'Game paused. Select Resume when you’re ready.' : round.phase === 'flying'
+    ? 'Shot resumed.' : round.aimTimeLeft !== null ? `Resumed. ${Math.ceil(round.aimTimeLeft)} seconds to aim.` : 'Resumed. Take a shot when you’re ready.');
   sync();
 }
 
@@ -323,9 +379,10 @@ function newRound(seed, difficulty = round.challenge.difficulty, reason = 'reset
   setSpeed(round, speed);
   seedEquation();
   gridKey = '';
-  paused = false;
+  paused = document.hidden || !document.hasFocus();
   accumulator = 0;
   lastTime = 0;
+  warnedAttempt = -1;
   const url = new URL(location.href);
   url.search = '';
   url.searchParams.set('c', round.challenge.seed);
@@ -335,7 +392,8 @@ function newRound(seed, difficulty = round.challenge.difficulty, reason = 'reset
   history.replaceState({}, '', url);
   $('#share-status').textContent = '';
   startMeasurement(reason);
-  setMessage(round.mode === 'equation' ? 'Change the equation, apply it, then take a shot.' : 'Turn or move the paddle, then take a shot.');
+  setMessage(paused ? 'Game paused. Select Resume when you’re ready.' : round.mode === 'equation'
+    ? 'Change the equation, apply it, then take a shot.' : 'Turn or move the paddle, then take a shot.');
   sync();
 }
 
@@ -348,11 +406,11 @@ function pointFor(event) {
 // Chrome can still start page panning on an SVG group despite its touch-action.
 // Reserve gestures that begin on the rotor; the rest of the board can scroll.
 rotor.addEventListener('touchstart', event => {
-  if (round.mode === 'angle' && round.phase === 'ready') event.preventDefault();
+  if (!paused && round.mode === 'angle' && round.phase === 'ready') event.preventDefault();
 }, { passive: false });
 
 rotor.addEventListener('pointerdown', event => {
-  if (round.mode !== 'angle' || round.phase !== 'ready' || pointer || (event.pointerType === 'mouse' && event.button !== 0)) return;
+  if (paused || round.mode !== 'angle' || round.phase !== 'ready' || pointer || (event.pointerType === 'mouse' && event.button !== 0)) return;
   const point = pointFor(event);
   if (!point) return;
   event.preventDefault();
@@ -386,21 +444,16 @@ document.addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.target.isContentEditable) return;
   const key = event.key.toLowerCase();
   const editable = event.target.closest('input, select, textarea');
-  if (round.mode === 'angle' && (key === 'a' || key === 'd') && !editable) {
+  if (!paused && round.phase === 'ready' && round.mode === 'angle' && ['a', 'd', 'arrowleft', 'arrowright'].includes(key) && !editable) {
     event.preventDefault();
     const amount = event.shiftKey ? 1 : 5;
-    if (turnTo(round.bumper.angle + (key === 'a' ? -amount : amount))) keyboardChanges += 1;
+    if (turnTo(round.bumper.angle + (key === 'a' || key === 'arrowleft' ? -amount : amount))) keyboardChanges += 1;
     return;
   }
-  if (round.mode === 'angle' && (key === 'w' || key === 's') && !editable) {
+  if (!paused && round.phase === 'ready' && round.mode === 'angle' && ['w', 's', 'arrowup', 'arrowdown'].includes(key) && !editable) {
     event.preventDefault();
     const amount = event.shiftKey ? 1 : 8;
-    if (moveBy(key === 'w' ? -amount : amount)) keyboardMoves += 1;
-    return;
-  }
-  if (round.mode === 'angle' && event.target === rotor && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
-    event.preventDefault();
-    if (turnTo(round.bumper.angle + (['ArrowLeft', 'ArrowDown'].includes(event.key) ? -1 : 1))) keyboardChanges += 1;
+    if (moveBy(key === 'w' || key === 'arrowup' ? -amount : amount)) keyboardMoves += 1;
     return;
   }
   if (event.key === 'Enter' || event.key === ' ') {
@@ -411,11 +464,11 @@ document.addEventListener('keydown', event => {
   }
 });
 document.addEventListener('keyup', event => {
-  if ((['a', 'd'].includes(event.key.toLowerCase()) || event.key.startsWith('Arrow')) && keyboardChanges) {
+  if (['a', 'd', 'arrowleft', 'arrowright'].includes(event.key.toLowerCase()) && keyboardChanges) {
     track('rotation_changed', { input: 'keyboard', angle: round.bumper.angle, changes: keyboardChanges });
     keyboardChanges = 0;
   }
-  if (['w', 's'].includes(event.key.toLowerCase()) && keyboardMoves) {
+  if (['w', 's', 'arrowup', 'arrowdown'].includes(event.key.toLowerCase()) && keyboardMoves) {
     measureMovement('keyboard', keyboardMoves);
     keyboardMoves = 0;
   }
@@ -435,11 +488,11 @@ $('#speed').min = SPEED_LIMITS.min;
 $('#speed').max = SPEED_LIMITS.max;
 $('#speed').step = SPEED_LIMITS.step;
 $('#speed').addEventListener('input', event => {
-  if (setSpeed(round, Number(event.target.value))) { adjustments += 1; sync(); }
+  if (!paused && setSpeed(round, Number(event.target.value))) { adjustments += 1; sync(); }
 });
 $('#speed').addEventListener('change', () => track('speed_changed', { speed: round.speed }));
 $('#equation-form').addEventListener('input', () => {
-  if (round.mode !== 'equation' || round.phase !== 'ready') return;
+  if (paused || round.mode !== 'equation' || round.phase !== 'ready') return;
   equationDirty = true;
   previewEquation();
   setMessage('Apply the equation before taking a shot.');
@@ -447,7 +500,7 @@ $('#equation-form').addEventListener('input', () => {
 });
 $('#equation-form').addEventListener('submit', event => {
   event.preventDefault();
-  if (round.mode !== 'equation' || round.phase !== 'ready') return;
+  if (paused || round.mode !== 'equation' || round.phase !== 'ready') return;
   previewEquation();
   if (!equationDraft.ok || !setEquationPose(round, equationDraft.pose)) return;
   equationDirty = false;
@@ -512,12 +565,12 @@ $('.experiments-link')?.addEventListener('click', () => track('creator_link_clic
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     endPointer();
-    if (round.phase === 'flying') setPaused(true);
+    setPaused(true);
   }
 });
 window.addEventListener('blur', () => {
   endPointer();
-  if (round.phase === 'flying') setPaused(true);
+  setPaused(true);
 });
 newRound(round.challenge.seed, round.challenge.difficulty, 'first');
 new ResizeObserver(renderGrid).observe(board);

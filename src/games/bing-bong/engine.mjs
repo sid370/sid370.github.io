@@ -1,10 +1,11 @@
 // Browser-independent physics. One tick is always 1/240 second.
+export const WORLD = Object.freeze({ width: 800, height: 480 });
+export const AIM_TIME = 20;
 export const DIFFICULTIES = Object.freeze({
-  easy: Object.freeze({ label: 'Easy', world: Object.freeze({ width: 800, height: 480 }) }),
-  medium: Object.freeze({ label: 'Medium', world: Object.freeze({ width: 1000, height: 640 }) }),
-  hard: Object.freeze({ label: 'Hard', world: Object.freeze({ width: 1200, height: 800 }) }),
+  easy: Object.freeze({ label: 'Easy', world: WORLD }),
+  medium: Object.freeze({ label: 'Medium', world: WORLD }),
+  hard: Object.freeze({ label: 'Hard', world: WORLD }),
 });
-export const WORLD = DIFFICULTIES.easy.world;
 export const TICK = 1 / 240;
 export const BALL_RADIUS = 9;
 export const BUMPER_LENGTH = 126;
@@ -54,36 +55,46 @@ function randomFor(seed) {
 }
 
 function distanceToEdge(point, direction, margin, world) {
+  const mx = typeof margin === 'number' ? margin : margin.x;
+  const my = typeof margin === 'number' ? margin : margin.y;
   const distances = [];
-  if (direction.x > 1e-8) distances.push((world.width - margin - point.x) / direction.x);
-  if (direction.x < -1e-8) distances.push((margin - point.x) / direction.x);
-  if (direction.y > 1e-8) distances.push((world.height - margin - point.y) / direction.y);
-  if (direction.y < -1e-8) distances.push((margin - point.y) / direction.y);
+  if (direction.x > 1e-8) distances.push((world.width - mx - point.x) / direction.x);
+  if (direction.x < -1e-8) distances.push((mx - point.x) / direction.x);
+  if (direction.y > 1e-8) distances.push((world.height - my - point.y) / direction.y);
+  if (direction.y < -1e-8) distances.push((my - point.y) / direction.y);
   return Math.min(...distances);
 }
 
 // Construct a legal reflection first, then place its launcher and target.
-// A bounded calculation (no search loop) gives every seed a one-bounce solution.
+// Moving levels reserve room for the entire lateral target track. The baseline
+// reflection reaches its centre; moving targets require a timed interception.
 export function createChallenge(value = 'first-bounce', difficultyValue = 'easy') {
   const seed = normalizeSeed(value);
   const difficulty = normalizeDifficulty(difficultyValue);
   const world = DIFFICULTIES[difficulty].world;
+  const moving = difficulty !== 'easy';
   const random = randomFor(`${seed}:${difficulty}`);
   const directions = [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }];
   const direction = directions[Math.floor(random() * directions.length)];
-  const angle = (random() < .5 ? -1 : 1) * (20 + Math.floor(random() * 45));
+  const angle = (random() < .5 ? -1 : 1) * (moving ? 25 + Math.floor(random() * 36) : 20 + Math.floor(random() * 45));
   const x = Math.round(world.width * (.38 + random() * .24));
-  const y = Math.round(world.height * (.36 + random() * .28));
+  const y = Math.round(world.height * (moving ? .46 + random() * .08 : .36 + random() * .28));
   const theta = radians(angle);
   let normal = { x: -Math.sin(theta), y: Math.cos(theta) };
   if (normal.x * direction.x + normal.y * direction.y > 0) normal = { x: -normal.x, y: -normal.y };
   const contact = { x: x + normal.x * (BALL_RADIUS + BUMPER_RADIUS), y: y + normal.y * (BALL_RADIUS + BUMPER_RADIUS) };
   const outgoing = reflect(direction, normal);
+  const axis = { x: -outgoing.y, y: outgoing.x };
+  const amplitude = moving ? 55 : 0;
   const backwards = { x: -direction.x, y: -direction.y };
   const maxIncoming = distanceToEdge(contact, backwards, 44, world);
-  const incomingDistance = Math.min(maxIncoming, Math.max(125, maxIncoming * (.78 + random() * .17)));
-  const maxOutgoing = distanceToEdge(contact, outgoing, 64, world);
-  const outgoingDistance = Math.min(maxOutgoing, Math.max(105, maxOutgoing * (.65 + random() * .25)));
+  const incomingScale = .78 + random() * .17;
+  const incomingDistance = moving ? maxIncoming : Math.min(maxIncoming, Math.max(125, maxIncoming * incomingScale));
+  const maxOutgoing = distanceToEdge(contact, outgoing, {
+    x: 64 + Math.abs(axis.x) * amplitude,
+    y: 64 + Math.abs(axis.y) * amplitude,
+  }, world);
+  const outgoingDistance = Math.min(maxOutgoing, Math.max(moving ? 125 : 105, maxOutgoing * (.65 + random() * .25)));
   const launcher = { x: contact.x - direction.x * incomingDistance, y: contact.y - direction.y * incomingDistance };
   const target = {
     x: contact.x + outgoing.x * outgoingDistance,
@@ -93,6 +104,7 @@ export function createChallenge(value = 'first-bounce', difficultyValue = 'easy'
   const guideDistance = distanceToEdge(launcher, direction, 28, world);
   return deepFreeze({
     seed, difficulty, world, launcher, direction, target,
+    targetMotion: { axis, amplitude, period: moving ? 5.5 + random() * 1.5 : 0 },
     guide: {
       start: { x: launcher.x + direction.x * 30, y: launcher.y + direction.y * 30 },
       end: { x: launcher.x + direction.x * guideDistance, y: launcher.y + direction.y * guideDistance },
@@ -115,6 +127,8 @@ export function createRound(seed, difficulty = 'easy', mode = 'angle') {
     challenge, mode: normalizeMode(mode), speed: SPEED, phase: 'ready', attempts: 0,
     ball: null, trace: [], previousTrace: [], bounces: 0, ticks: 0,
     closest: Infinity, reason: null, maxTicks: 0,
+    target: { ...challenge.target }, targetTime: 0,
+    aimTimeLeft: challenge.difficulty === 'hard' ? AIM_TIME : null,
   };
   Object.defineProperty(round, 'bumper', { value: bumper, enumerable: true });
   poses.set(round, pose);
@@ -163,7 +177,62 @@ export function poseFitsChallenge(pose, challenge) {
     const distance = Math.hypot(point.x - (a.x + dx * projection), point.y - (a.y + dy * projection));
     return distance > radius + BUMPER_RADIUS + 1e-7;
   };
-  return clearsDisc(challenge.launcher, BALL_RADIUS) && clearsDisc(challenge.target, challenge.target?.radius);
+  if (!clearsDisc(challenge.launcher, BALL_RADIUS) || !clearsDisc(challenge.target, challenge.target?.radius)) return false;
+  const motion = challenge.targetMotion;
+  if (!motion?.amplitude) return true;
+  const start = { x: challenge.target.x - motion.axis.x * motion.amplitude, y: challenge.target.y - motion.axis.y * motion.amplitude };
+  const end = { x: challenge.target.x + motion.axis.x * motion.amplitude, y: challenge.target.y + motion.axis.y * motion.amplitude };
+  return segmentDistanceSquared(a, b, start, end) > (challenge.target.radius + BUMPER_RADIUS + 1e-7) ** 2;
+}
+
+function pointSegmentDistanceSquared(point, a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const length = dx * dx + dy * dy;
+  const t = length ? clamp(((point.x - a.x) * dx + (point.y - a.y) * dy) / length, 0, 1) : 0;
+  return (point.x - a.x - dx * t) ** 2 + (point.y - a.y - dy * t) ** 2;
+}
+
+function segmentDistanceSquared(a, b, c, d) {
+  const ux = b.x - a.x, uy = b.y - a.y;
+  const vx = d.x - c.x, vy = d.y - c.y;
+  const denominator = ux * vy - uy * vx;
+  if (Math.abs(denominator) > 1e-12) {
+    const t = ((c.x - a.x) * vy - (c.y - a.y) * vx) / denominator;
+    const s = ((c.x - a.x) * uy - (c.y - a.y) * ux) / denominator;
+    if (t >= 0 && t <= 1 && s >= 0 && s <= 1) return 0;
+  }
+  return Math.min(pointSegmentDistanceSquared(a, c, d), pointSegmentDistanceSquared(b, c, d),
+    pointSegmentDistanceSquared(c, a, b), pointSegmentDistanceSquared(d, a, b));
+}
+
+function advanceTarget(round, dt) {
+  round.targetTime += dt;
+  const { target, targetMotion: motion } = round.challenge;
+  const offset = motion.amplitude ? Math.sin(round.targetTime * Math.PI * 2 / motion.period) * motion.amplitude : 0;
+  round.target.x = target.x + motion.axis.x * offset;
+  round.target.y = target.y + motion.axis.y * offset;
+}
+
+// Returns true once when an aiming deadline consumes an attempt. Delayed frames
+// stop at that deadline; they cannot silently spend several fresh attempts.
+export function advanceReady(round, dt = TICK) {
+  if (round.phase !== 'ready' || !Number.isFinite(dt) || dt <= 0) return false;
+  const elapsed = round.aimTimeLeft === null ? dt : Math.min(dt, round.aimTimeLeft);
+  advanceTarget(round, elapsed);
+  if (round.aimTimeLeft === null) return false;
+  round.aimTimeLeft = Math.max(0, round.aimTimeLeft - elapsed);
+  if (round.aimTimeLeft > 1e-9) return false;
+  round.attempts += 1;
+  round.phase = round.attempts >= 3 ? 'lost' : 'ready';
+  round.aimTimeLeft = round.phase === 'ready' ? AIM_TIME : 0;
+  round.reason = 'aim-timeout';
+  round.ball = null;
+  round.trace = [];
+  round.bounces = 0;
+  round.ticks = 0;
+  round.closest = Infinity;
+  round.maxTicks = 0;
+  return true;
 }
 
 export function setEquationPose(round, next) {
@@ -209,6 +278,9 @@ export function retry(round) {
   round.closest = Infinity;
   round.reason = null;
   round.maxTicks = 0;
+  round.targetTime = 0;
+  Object.assign(round.target, round.challenge.target);
+  round.aimTimeLeft = round.challenge.difficulty === 'hard' ? AIM_TIME : null;
   return true;
 }
 
@@ -228,11 +300,15 @@ function finish(round, won, reason) {
   round.reason = reason;
   round.trace.push({ x: round.ball.x, y: round.ball.y });
   round.previousTrace = round.trace.map(point => ({ ...point }));
+  if (!won && round.aimTimeLeft !== null) round.aimTimeLeft = round.phase === 'ready' ? AIM_TIME : 0;
 }
 
 export function tick(round) {
   if (round.phase !== 'flying') return false;
   const ball = round.ball;
+  const previousBall = { x: ball.x, y: ball.y };
+  const previousTarget = { ...round.target };
+  advanceTarget(round, TICK);
   ball.x += ball.vx * TICK;
   ball.y += ball.vy * TICK;
   round.ticks += 1;
@@ -255,10 +331,14 @@ export function tick(round) {
       round.trace.push({ x: ball.x, y: ball.y });
     }
   }
-  const targetDistance = Math.hypot(ball.x - round.challenge.target.x, ball.y - round.challenge.target.y);
+  // Sweep in relative coordinates, so a moving target cannot cross the ball
+  // between ticks without a hit. At 240Hz its smooth path is locally linear.
+  const relativeStart = { x: previousBall.x - previousTarget.x, y: previousBall.y - previousTarget.y };
+  const relativeEnd = { x: ball.x - round.target.x, y: ball.y - round.target.y };
+  const targetDistance = Math.sqrt(pointSegmentDistanceSquared({ x: 0, y: 0 }, relativeStart, relativeEnd));
   round.closest = Math.min(round.closest, targetDistance);
   if (round.ticks % 4 === 0) round.trace.push({ x: ball.x, y: ball.y });
-  if (targetDistance <= round.challenge.target.radius - BALL_RADIUS / 3) {
+  if (targetDistance <= round.target.radius - BALL_RADIUS / 3) {
     finish(round, true, 'target');
   } else if (ball.x < -BALL_RADIUS || ball.x > round.challenge.world.width + BALL_RADIUS || ball.y < -BALL_RADIUS || ball.y > round.challenge.world.height + BALL_RADIUS) {
     finish(round, false, round.bounces ? 'missed-target' : 'missed-bumper');

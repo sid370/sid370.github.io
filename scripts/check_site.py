@@ -80,7 +80,7 @@ assert locations == [origin + '/', origin + '/bing-bong/'], f'Unexpected sitemap
 png = (root/'assets/og-image.png').read_bytes()
 assert png[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>II', png[16:24]) == (1200,630), 'Share card size incorrect'
 for private in ['scripts', 'docs', 'README.md', 'Gemfile', 'Gemfile.lock', 'vendor', 'AGENTS.md',
-                'src', 'node_modules', 'package.json', 'bun.lock', 'astro.config.ts', 'tsconfig.json',
+                'src', 'external', 'node_modules', 'package.json', 'bun.lock', 'astro.config.ts', 'tsconfig.json',
                 '_config.yml', 'index.md', '.git', '.env']:
     assert not (root/private).exists(), f'Private build material published: {private}'
 assert (root/'CNAME').read_text().strip() == 'siddhanttiwary.xyz', 'Custom domain file lost'

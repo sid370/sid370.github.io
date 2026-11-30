@@ -12,6 +12,7 @@
 - Typed `sitemap.xml` and `robots.txt` routes preserve discovery URLs; the existing IndexNow verification file remains in `public/`. Development and optimized local HTML are `noindex`; the production homepage is indexable.
 - System fonts, Astro-generated hashed assets, native HTML disclosures, and a small TypeScript scroll controller; no server runtime service.
 - Public bing bong route at `/bing-bong/`, including angle/equation modes, arrow-key controls, a fixed board, moving targets on Medium/Hard, 20 seconds per shot to aim on Hard, retries, and challenge links. Original prototype-only design options are excluded.
+- Independent `sid370/bing-bong` source repository, pinned by the `external/bing-bong` Git submodule. The website imports its shared game component while retaining the route, canonical metadata, analytics, and Pages deployment.
 - Production-only Ahrefs; existing account key retained. Development and optimized local builds contain neither Ahrefs nor a Cloudflare beacon.
 
 ## Local migration
@@ -20,9 +21,13 @@ The implementation uses Astro 7.4.13, TypeScript 6.0.3, and Bun 1.3.14. `.node-v
 
 The original Jekyll source is backed up outside the website repository.
 
-Use `bun install --frozen-lockfile`, then `bun run dev` for localhost port 4000. `bun run check`, `bun run build`, and `bun run check:site` validate the production output in `dist/`. For an optimized browser preview without analytics, run `bun run build:local`, stop any server already using port 4000, then run `bun run preview:local`. This serves `dist-local/`, built with the `local-preview` mode; it is not a production publication artifact.
+Clone with `git clone --recurse-submodules`, or run `git submodule update --init external/bing-bong` in an existing clone. Use `bun install --frozen-lockfile`, then `bun run dev` for localhost port 4000. The website and `/bing-bong/` use that same Astro process; no game server or proxy is needed. `bun run check`, `bun run test:game`, `bun run build`, and `bun run check:site` validate the pinned source and production output in `dist/`. For an optimized browser preview without analytics, run `bun run build:local`, stop any server already using port 4000, then run `bun run preview:local`. This serves `dist-local/`, built with the `local-preview` mode; it is not a production publication artifact.
 
-The deployment workflow builds and validates `dist/` before uploading it as a GitHub Pages artifact. GitHub Pages now uses the Actions workflow instead of its former branch/Jekyll build. The domain/CNAME, DNS, and existing deployment environment protections are preserved. The release checker rejects localhost links and validates the public game route, controls, metadata, and sitemap entry. The original sandbox stays outside this repository; the selected game implementation is now versioned with the site.
+The deployment workflow checks pull requests targeting `main` as well as pushes and manual runs. It checks out the pinned public game submodule, then builds and validates `dist/` before uploading it as a GitHub Pages artifact. Only `main` can run deployment. GitHub Pages now uses the Actions workflow instead of its former branch/Jekyll build. The domain/CNAME, DNS, and existing deployment environment protections are preserved. The release checker rejects localhost links and validates the public game route, controls, metadata, and sitemap entry. The original sandbox stays outside these published repositories.
+
+The game source, styles, controller, and tests live only in [sid370/bing-bong](https://github.com/sid370/bing-bong). Its own Astro preview runs with `bun install --frozen-lockfile` and `bun run dev` in the game checkout, using the same component imported by the website. The website does not copy a separately built game artifact. Its existing Astro build bundles that component's assets, preserving versioned filenames and the current public URL.
+
+Game releases require two commits: push the tested game change first, then update and commit the website's submodule pointer. Run the full website checks against that exact pointer before deployment. A game push alone does not publish a new version, and the parent must never reference an unpushed commit. After pulling website changes, initialize/update the submodule to the recorded revision. No new deployment credential, hosting service, or DNS change is part of this split.
 
 ## Analytics choices
 

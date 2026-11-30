@@ -419,15 +419,6 @@ svg {
   background:var(--blue);
   border-radius:50%
 }
-.stage-footer {
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  border-top:1px solid var(--line);
-  font-size:.7rem;
-  color:var(--muted);
-  padding:13px 25px
-}
 .chapter-visual {
   background:white;
   border:1px solid var(--line);
@@ -874,11 +865,6 @@ svg {
   .stage-status {
     padding:16px 20px
   }
-  .stage-footer {
-    padding:12px 20px;
-    flex-direction:column;
-    gap:0
-  }
   .visual-heading h3 {
     font-size:2rem
   }
@@ -936,9 +922,6 @@ svg {
   .feed-map {
     height:230px;
     margin-top:14px
-  }
-  .stage-footer {
-    padding-block:10px
   }
   .work-ladder {
     margin-top:15px
@@ -1196,7 +1179,7 @@ svg {
     padding-block:23px;
     align-items:baseline
   }
-  .stage-status,.stage-footer {
+  .stage-status {
     display:none
   }
 }
@@ -1216,9 +1199,6 @@ svg {
   }
   .stage-status {
     padding-block:12px
-  }
-  .stage-footer {
-    display:none
   }
   .is-enhanced #stage-content>.chapter-visual {
     padding:20px;
@@ -1361,19 +1341,11 @@ svg {
   flex-shrink:0
 }
 .brand-mark {
-  display:grid;
-  place-items:center;
-  transform:rotate(-5deg);
+  display:block;
   width:49px;
   height:50px;
-  border:1.5px solid var(--ink);
-  border-radius:4px 13px 4px 4px;
-  font-family:var(--serif);
-  font-size:2rem;
-  font-weight:700;
-  color:var(--blue);
-  background:#fff;
-  padding-bottom:4px
+  object-fit:contain;
+  flex-shrink:0
 }
 .chapter-index nav a {
   display:inline-flex;
@@ -1422,8 +1394,7 @@ html:not(.is-enhanced) .chapter>p:not(.eyebrow):not(.meta) {
   }
   .brand-mark {
     width:40px;
-    height:42px;
-    font-size:1.7rem
+    height:42px
   }
   .site-header {
     gap:16px

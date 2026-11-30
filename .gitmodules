@@ -1,0 +1,3 @@
+[submodule "external/bing-bong"]
+	path = external/bing-bong
+	url = https://github.com/sid370/bing-bong.git

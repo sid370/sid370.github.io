@@ -61,8 +61,11 @@ for file in html_files:
                 target_page = page if not url.path else Page(target.read_text())
                 assert url.fragment in target_page.ids, f'Broken anchor {value} in {file}'
 home = Page((root / 'index.html').read_text())
-if args.production:
-    assert 'local-game-title' not in home.ids, 'Local game card published'
+game = Page((root / 'bing-bong/index.html').read_text())
+assert game.meta('og:url') == origin + '/bing-bong/', 'Game canonical share URL changed'
+assert 'board' in game.ids and 'equation-form' in game.ids, 'Game controls missing'
+assert any(a.get('href') == '/bing-bong/' for t,a in home.tags if t == 'a'), 'Homepage game link missing'
+assert any(node.get('@type') == 'VideoGame' for node in game.json[0]['@graph']), 'Game schema missing'
 for anchor in ['main','blogs','projects','about','experience','connect']:
     assert anchor in home.ids, f'Old anchor lost: {anchor}'
 robots = (root/'robots.txt').read_text().strip()
@@ -73,7 +76,7 @@ else:
 sitemap = ET.parse(root/'sitemap.xml')
 locations = [el.text for el in sitemap.iter() if el.tag.endswith('loc')]
 assert not any('404' in loc for loc in locations), '404 appeared in sitemap'
-if args.production: assert locations == [origin + '/'], f'Unexpected sitemap: {locations}'
+assert locations == [origin + '/', origin + '/bing-bong/'], f'Unexpected sitemap: {locations}'
 png = (root/'assets/og-image.png').read_bytes()
 assert png[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>II', png[16:24]) == (1200,630), 'Share card size incorrect'
 for private in ['scripts', 'docs', 'README.md', 'Gemfile', 'Gemfile.lock', 'vendor', 'AGENTS.md',

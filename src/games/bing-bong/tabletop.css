@@ -1,0 +1,96 @@
+:root{--paper:#f8f9fc;--ink:#17263b;--muted:#576374;--blue:#264de2;--line:#d8dde7;--game-max-width:1040px;--board-height:370px;--blue-deep:#1735a4;--softblue:#e7edff}
+body[data-difficulty="medium"]{--game-max-width:1080px;--board-height:410px}
+body[data-difficulty="hard"]{--game-max-width:1120px;--board-height:450px}
+body{background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;font-family:var(--sans)}
+.topbar,main,footer{width:min(var(--game-max-width),calc(100% - 48px))}
+.topbar{padding:14px 0;border:0;font-size:14px}
+.preview-back,.experiments-link{color:var(--muted);text-decoration:none;min-height:44px;display:flex;align-items:center}
+main{padding-top:0}
+.intro{margin:0 0 18px;align-items:center;gap:24px}
+.intro h1{font-size:clamp(38px,4vw,54px);letter-spacing:-.06em;white-space:nowrap}
+.intro h1 em{color:var(--blue);font-weight:400}
+.intro h1>span{color:var(--blue)}
+.how-to{max-width:335px;font-size:16px;line-height:1.45;margin:0;color:#576374}
+.game{border:1px solid #d8dde7;border-radius:24px;background:#fff;box-shadow:0 8px 0 #e7edff;overflow:clip}
+.settings-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px}
+.game-settings{padding:0;border:0;gap:8px}
+.settings-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mode-control{padding:3px;background:#e7edff;border-radius:14px;gap:2px}
+.mode-control button{min-width:83px;min-height:44px;border-radius:11px;padding:7px 14px;font-size:14px}
+.mode-control button[aria-pressed="true"]{background:#fff;color:var(--ink);border:1px solid #d8dde7;box-shadow:0 2px 2px #17263b10}
+.difficulty-control{gap:3px}
+.difficulty-control button{min-width:65px;min-height:44px;border-radius:22px;padding:8px 12px;font-size:14px}
+.difficulty-control button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.difficulty-control button:hover:enabled:not([aria-pressed="true"]),.mode-control button:hover:enabled:not([aria-pressed="true"]){background:#e7edff}
+.game-meta{padding:2px 22px 10px;background:none;border:0;font-size:14px;gap:12px}
+.board-tip{margin-right:auto;color:var(--muted);font-size:14px}
+body[data-mode="equation"] .board-tip{visibility:hidden}
+#shots-label{font-weight:600;color:var(--ink)}
+.shots{display:none}
+.play-area{padding:0 18px;display:flex;justify-content:center;align-items:center;gap:20px}
+.board-wrap{flex:1 1 auto;background:#fff;border-radius:14px;border:1px solid #d8dde7;width:min(100%,calc(var(--board-height) * var(--world-ratio)));max-width:calc(var(--board-height) * var(--world-ratio));margin:0;overflow:hidden}
+#grid-background{opacity:.32}
+.launch-line{stroke:#91a2be;stroke-width:1.5;stroke-dasharray:3 10}
+.launcher-halo{fill:#e7edff;stroke:#d8dde7}.launcher-core{fill:var(--ink)}
+.launch-arrow{stroke:#576374}
+.target-halo{fill:#d7ede0}.target-ring{fill:#d7ede0;stroke:#487b59}.target-centre{fill:#487b59}.target-spark{stroke:#79a387}
+.bumper-line{stroke:#264de2}.bumper-shadow{stroke:#b4c1ff}.bumper-shine{stroke:#8fa7ff}.bumper-grip{fill:#fff;stroke:#1735a4}
+.rotor-ring{opacity:.38;stroke:#99ade4}.rotation-handle{fill:#264de2;stroke:#fff}
+.previous-trail{stroke:#9cabc5}.current-trail{stroke:#264de2}
+.ball{fill:#17263b;stroke:#fff}
+.coordinate-grid-line{stroke:#e7edff}.coordinate-axis,.coordinate-tick{stroke:#8293b2}.coordinate-label,.coordinate-axis-label{fill:#576374;stroke:#fff}
+.equation-line{stroke:#728acb}
+.controls,body[data-mode="equation"] .controls{grid-template-columns:180px minmax(120px,1fr) 188px auto;gap:18px;padding:16px 22px 8px;border:0;align-items:center}
+body[data-mode="equation"] .controls{grid-template-columns:minmax(120px,1fr) 188px auto}
+.control-label{font-size:14px;font-weight:500;gap:8px;color:var(--muted)}
+.angle-control{display:grid;gap:6px}.paddle-control-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}.paddle-control-row .control-label{flex-direction:column;align-items:flex-start;gap:0;line-height:1.3}.paddle-control-row output{font-variant-numeric:tabular-nums}.angle-row{margin:0;gap:6px}
+.angle-step{height:44px;min-height:44px;width:48px;background:#f8f9fc;border-color:#d8dde7;border-radius:12px;font-size:15px;font-weight:600}
+.angle-step:hover:enabled{background:#e7edff}
+input[type="range"]{height:44px;margin:3px 0 0;accent-color:var(--blue)}
+.launch-control{padding:0}
+.shoot{min-height:50px;background:var(--blue);color:#fff;border:0;border-radius:16px;box-shadow:0 4px 0 #b4c1ff;font-size:16px;padding:12px 18px;gap:16px}
+.shoot:hover:enabled{background:#1735a4}.shoot:active:enabled{transform:translateY(2px);box-shadow:0 2px 0 #b4c1ff}
+.shoot:disabled{background:#e7edff;color:#6076b0;border-color:transparent}
+.shoot-hint{font-size:12px;margin-top:6px;color:#576374}
+.pause-button{border:1px solid #d8dde7;background:#fff;border-radius:12px;margin:0;min-height:44px}
+.result-row{padding:2px 22px 14px;min-height:36px;gap:12px}.result-row p{font-size:14px;color:#576374}.result-row>span{font-size:12px;color:#576374}
+.result-row #status.success{color:#285e3a}.result-row #status.exhausted{color:#8b4e39}
+.under-game{margin:18px 4px 0}.secondary-actions{gap:20px}.secondary-actions button{border:0;font-size:14px;min-height:44px;padding:8px 0;color:#576374}
+.secondary-actions button:hover{color:var(--blue)}
+.share-status{margin:0 4px;font-size:13px;min-height:0}.share-status:empty{display:none}
+.precision{margin:0 4px 8px;font-size:14px}.precision summary{min-height:44px;padding:11px 0}.precision-inner{padding-bottom:8px}
+footer{border-top:1px solid #d8dde7;padding:14px 0 20px;font-size:12px;color:#576374;align-items:center}
+.challenge-label{margin:0;font-size:12px}.challenge-label strong{font-weight:400;color:inherit}
+.equation-form{flex:0 0 260px;padding:0;border:0;background:transparent;width:260px;min-width:0;align-self:start}
+.equation-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.equation-kind-label{grid-column:1/-1;grid-template-columns:1fr 150px!important;align-items:center}
+.equation-fields label{font-size:14px;gap:5px;color:#576374;white-space:nowrap}
+.equation-fields input,.equation-fields select{font-size:16px;min-height:44px;padding:9px 10px;border:1px solid #d8dde7;border-radius:10px;background:#fff;color:var(--ink)}
+.equation-fields select{padding-right:24px}
+.equation-summary{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:14px}
+#equation-formula{font-size:16px;color:var(--blue)}
+#equation-coordinates{font-size:13px;color:#576374;margin-top:4px}
+#equation-apply{border:1px solid #b4c1ff;border-radius:12px;background:#e7edff;color:#1735a4;min-height:44px;font-size:14px;padding:9px 12px}
+#equation-apply:hover:enabled{background:#d8e1ff}#equation-apply:disabled{background:#f8f9fc;border-color:#d8dde7;color:#576374}
+.equation-guide{font-size:13px;color:#576374;margin-top:8px}.equation-guide summary{min-height:44px;padding:11px 0;cursor:pointer}.equation-help,.coordinate-help{font-size:14px;line-height:1.5;margin:0 0 8px;color:#576374}
+.equation-error{margin:6px 0 0;min-height:0;font-size:14px}.equation-error:empty{display:none}
+.paused-overlay{background:#f8f9fce8;border-radius:14px}.paused-overlay button{border:0;border-radius:12px;background:var(--blue)}
+body[data-mode="equation"] .board-wrap{min-width:0}
+@media(min-width:651px){body[data-mode="equation"] .play-area{display:grid;grid-template-columns:minmax(0,1fr) 260px;align-items:start}body[data-mode="equation"] .board-wrap{width:100%;max-width:none;max-height:none}body[data-mode="equation"] .controls{grid-template-columns:minmax(120px,1fr) 188px auto}}
+@media(max-width:800px){.controls{grid-template-columns:170px minmax(100px,1fr) 168px auto;gap:14px}.pause-button{grid-column:auto;width:auto}.settings-toolbar{padding:10px 16px}.play-area{padding:0 14px}.intro h1{font-size:44px}.how-to{max-width:300px}.controls,body[data-mode="equation"] .controls{padding-inline:18px}}
+@media(max-width:650px){
+ .topbar,main,footer{width:calc(100% - 24px)}.topbar{padding:3px 2px;font-size:13px;min-height:44px}.intro{display:flex;align-items:center;gap:12px;margin:5px 3px 13px}.intro h1{font-size:38px}.how-to{font-size:14px;line-height:1.4;max-width:172px}.game{border-radius:20px;box-shadow:0 5px 0 #e7edff}
+ .settings-toolbar{padding:8px 10px;flex-wrap:wrap;gap:4px}.game-settings{gap:0}.mode-control{padding:2px}.mode-control button{min-width:72px;padding:6px 11px;font-size:14px}.difficulty-control{gap:0}.difficulty-control button{padding:6px 10px;min-width:61px;font-size:14px}
+ .game-meta{padding:2px 13px 9px;font-size:13px}.board-tip{font-size:13px}.play-area{padding:0 8px;display:flex;flex-direction:column;gap:10px}.board-wrap{width:100%;max-width:none;flex:none;border-radius:12px}
+ .controls,body[data-mode="equation"] .controls{grid-template-columns:150px minmax(0,1fr);padding:12px 13px 8px;gap:8px 14px;align-items:center}.angle-step{width:44px;min-height:44px}.angle-row{gap:6px}.control-label{font-size:14px}.launch-control{grid-column:1/-1}.shoot{min-height:48px;border-radius:13px}.shoot-hint{display:none}.pause-button{grid-column:1/-1}
+ .result-row{padding:6px 13px 12px;min-height:36px}.result-row p{font-size:14px}.result-row>span{font-size:12px;margin-top:2px}
+ .under-game{margin:12px 3px 0}.secondary-actions{gap:15px;justify-content:space-between}.secondary-actions button{font-size:14px}.precision{margin:0 3px;font-size:14px}footer{font-size:12px;padding:10px 0 16px}
+ .equation-form{width:100%;flex:none;padding:4px 5px 0}.equation-kind-label{grid-template-columns:1fr 160px!important}.equation-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.equation-fields input{padding:8px}.equation-summary{flex-direction:row;align-items:center;gap:8px;margin-top:10px}.equation-reading{flex:1}#equation-formula{font-size:14px}#equation-coordinates{font-size:12px}#equation-apply{width:auto;min-width:104px;padding:8px 10px;font-size:14px}.equation-guide{margin:0}.equation-guide summary{min-height:38px;padding:9px 0}.equation-error{margin-top:2px}
+ body[data-mode="equation"] .controls{grid-template-columns:minmax(0,1fr) 145px}body[data-mode="equation"] .launch-control{grid-column:auto}body[data-mode="equation"] .pause-button{grid-column:1/-1}body[data-mode="equation"] .shoot{font-size:14px;padding:10px;gap:8px}
+}
+@media(max-width:370px){.intro{gap:8px}.intro h1{font-size:32px}.how-to{font-size:13px;max-width:153px}.settings-toolbar{justify-content:center}.mode-control{width:100%}.mode-settings{width:100%}.mode-control button{flex:1}.difficulty-control{justify-content:center;width:100%}.difficulty-control button{min-width:77px}.game-settings{justify-content:center;width:100%}.equation-summary{gap:5px}#equation-apply{min-width:96px;font-size:13px}.secondary-actions{gap:10px}.secondary-actions button{font-size:13px}}
+
+/* Keep the equation board on the same white surface as the homepage. */
+body[data-mode="equation"] #grid-background{fill:#fff;opacity:1}
+#rotor:focus-visible .rotor-ring{stroke:var(--blue)}
+@media(max-width:650px){.paddle-control-row .angle-row{margin:0}.paddle-control-row .control-label{font-size:14px}.paddle-control-row .angle-step{width:44px;min-width:44px;min-height:44px}.speed-control{min-width:0}}

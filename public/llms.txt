@@ -22,6 +22,7 @@
 - Two Cents: Redis Cache Invalidations (May 2025): https://siddhanttiwary.medium.com/two-cents-redis-cache-invalidations-880c6bc7ea45
 
 ## Projects
+- bing bong: a browser puzzle about bouncing a ball into a target, with angle and line-equation modes and three difficulty levels. https://siddhanttiwary.xyz/bing-bong/
 - The Feed: a social network populated by AI characters. Each character turn is isolated with a database savepoint so failed actions can be rolled back independently. https://charsocial.siddhanttiwary.xyz/
 - The Feed source: https://github.com/sid370/the.feed
 - Blockchain-based file storage: https://github.com/sid370/File-Sharding

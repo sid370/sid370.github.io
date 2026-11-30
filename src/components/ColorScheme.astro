@@ -1,0 +1,13 @@
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#101722" media="(prefers-color-scheme: dark)" />
+
+{import.meta.env.DEV && (
+  <script is:inline>
+    // Local visual QA only; production always follows the browser preference.
+    const previewScheme = new URLSearchParams(location.search).get('theme-preview');
+    if (previewScheme === 'light' || previewScheme === 'dark') {
+      document.documentElement.style.colorScheme = previewScheme;
+    }
+  </script>
+)}

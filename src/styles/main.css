@@ -42,27 +42,27 @@
 @supports (color:light-dark(white,black)) {
   :root {
     color-scheme:light dark;
-    --paper:light-dark(#f8f9fc,#101722);
-    --white:light-dark(#fff,#182233);
-    --ink:light-dark(#17263b,#eef2f8);
-    --muted:light-dark(#576374,#b7c2d2);
+    --paper:light-dark(#f8f9fc,#0a0a0a);
+    --white:light-dark(#fff,#151515);
+    --ink:light-dark(#17263b,#ededed);
+    --muted:light-dark(#576374,#bdbdbd);
     --blue:light-dark(#264de2,#9fb5ff);
     --deep:light-dark(#1735a4,#b4c5ff);
-    --line:light-dark(#d8dde7,#36475e);
-    --soft-blue:light-dark(#e7edff,#222f4c);
+    --line:light-dark(#d8dde7,#363636);
+    --soft-blue:light-dark(#e7edff,#202020);
     --peach:light-dark(#ffd9c8,#432d25);
     --mint:light-dark(#d7ede0,#193b31);
     --button-bg:light-dark(#264de2,#9fb5ff);
     --button-hover:light-dark(#1735a4,#bfd0ff);
-    --button-ink:light-dark(#fff,#101722);
-    --inverse-bg:light-dark(#17263b,#0b111b);
-    --inverse-ink:light-dark(#fff,#eef2f8);
-    --inverse-line:light-dark(transparent,#7185a2);
-    --inverse-detail:light-dark(#dce4fa,#b7c2d2);
+    --button-ink:light-dark(#fff,#0a0a0a);
+    --inverse-bg:light-dark(#17263b,#080808);
+    --inverse-ink:light-dark(#fff,#ededed);
+    --inverse-line:light-dark(transparent,#858585);
+    --inverse-detail:light-dark(#dce4fa,#bdbdbd);
     --prompt:light-dark(#aebdff,#9fb5ff);
-    --meta-divider:light-dark(#576374,#b7c2d2);
+    --meta-divider:light-dark(#576374,#bdbdbd);
     --stage-shadow:light-dark(#17263b06,#00000029);
-    --diagram-line:light-dark(#7a8ba9,#7185a2);
+    --diagram-line:light-dark(#7a8ba9,#858585);
     --mint-border:light-dark(#6b8976,#6d9c82);
     --blue-border:light-dark(#7185b6,#718bbd);
     --peach-border:light-dark(#9e705c,#b2846d);
@@ -71,17 +71,17 @@
     --memory-ink:light-dark(#3d5d4b,#aedac1);
     --warning-ink:light-dark(#78503c,#e9bda7);
     --retry-bg:light-dark(#fff0e8,#432d25);
-    --contact-border:light-dark(#cfd8ef,#455a80);
-    --art-border:light-dark(#8492ad,#7185a2);
-    --art-trace:light-dark(#7185a9,#8fa8d0);
-    --art-guide:light-dark(#8492ad,#7185a2);
+    --contact-border:light-dark(#cfd8ef,#454545);
+    --art-border:light-dark(#8492ad,#858585);
+    --art-trace:light-dark(#7185a9,#aaaaaa);
+    --art-guide:light-dark(#8492ad,#858585);
     --art-target:light-dark(#50795f,#a2d8b7);
   }
 }
 
 /* WCAG sRGB palette audit: normal text minima are 4.65:1 in light mode
-   (muted/peach) and 6.67:1 in dark mode (blue/soft-blue). Diagram/focus
-   minima are 3.13:1 (mint border/mint) and 3.88:1 (blue border/soft-blue).
+   (muted/peach) and exceed 6:1 in the charcoal palette. Diagram/focus
+   minima exceed 3:1 in both palettes.
    Quiet section dividers and shadows are decorative, not state indicators. */
 * {
   box-sizing:border-box

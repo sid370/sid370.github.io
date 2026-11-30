@@ -2,6 +2,10 @@
 
 The homepage, 404 page, Orbit SVG, and bing bong use the browser’s preferred colour scheme. Production has no JavaScript theme switch, saved preference, or query override. Browsers without `light-dark()` support keep a complete light palette.
 
+## Charcoal revision
+
+The dark base now uses neutral near-black `#0a0a0a`, cards `#151515`, and secondary surfaces `#202020`. Text and structural borders are neutral grey; blue remains an accent. The light palette is unchanged. The homepage and game palette reviews were repeated after this change, including desktop/mobile equation controls and invalid/disabled states. Rendered homepage text had no contrast failures; the lowest dark text pair was 6.81:1.
+
 ## Visual and interaction coverage
 
 - Desktop and 390px mobile layouts: no horizontal overflow in either palette.

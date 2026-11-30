@@ -61,16 +61,17 @@ const ahrefsEnabled = isProduction && site.analytics.ahrefs.enabled && site.anal
       </div>
       <div class="game-settings">
         <span class="settings-label" id="difficulty-label">Difficulty</span>
-        <div class="difficulty-control" role="group" aria-labelledby="difficulty-label">
+        <div class="difficulty-control" role="group" aria-labelledby="difficulty-label" aria-describedby="difficulty-help">
           <button type="button" data-difficulty="easy" aria-pressed="true">Easy</button>
           <button type="button" data-difficulty="medium" aria-pressed="false">Medium</button>
           <button type="button" data-difficulty="hard" aria-pressed="false">Hard</button>
         </div>
       </div>
 </div>
-<div class="game-meta"><span class="board-tip">Drag the paddle to turn</span><span id="shots-label">3 shots left</span><ol class="shots" aria-hidden="true"><li>1</li><li>2</li><li>3</li></ol></div>
+<p class="difficulty-help" id="difficulty-help">Easy: stationary target. Take your time to aim.</p>
+<div class="game-meta"><span class="board-tip">Drag the paddle to turn</span><div class="shot-meta"><span id="aim-timer" class="aim-timer" role="timer" aria-live="off" aria-label="Time to take a shot" hidden>Aim <span id="aim-time">20s</span><span id="aim-clock-state"></span></span><span id="shots-label">3 shots left</span><ol class="shots" aria-hidden="true"><li>1</li><li>2</li><li>3</li></ol></div></div>
 <div class="play-area">      <div class="board-wrap">
-        <svg id="board" viewBox="0 0 800 480" role="group" tabindex="0" aria-label="Game board. Use A and D to turn the paddle, W and S to move it vertically, and Space or Enter to shoot." aria-describedby="instructions keyboard-help">
+        <svg id="board" viewBox="0 0 800 480" role="group" tabindex="0" aria-label="Game board. Use A/D or Left/Right to turn, W/S or Up/Down to move, and Space or Enter to shoot." aria-describedby="instructions keyboard-help">
           <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c8d2e4"/></pattern></defs>
           <rect id="grid-background" width="800" height="480" fill="url(#grid)"/>
           <g id="coordinate-grid" pointer-events="none" aria-hidden="true"></g>
@@ -80,7 +81,7 @@ const ahrefsEnabled = isProduction && site.analytics.ahrefs.enabled && site.anal
           <path id="current-trail" class="current-trail" d=""/>
           <g id="target"><circle class="target-halo" r="38"/><circle class="target-ring" r="26"/><circle class="target-centre" r="7"/><path class="target-spark" d="M0-49v-7M0 49v7M-49 0h-7M49 0h7"/></g>
           <g id="launcher"><circle r="23" class="launcher-halo"/><circle r="12" class="launcher-core"/><path d="M31 0h24m-8-7 8 7-8 7" class="launch-arrow"/></g>
-          <g id="rotor" tabindex="0" role="slider" aria-label="Paddle angle" aria-valuemin="-90" aria-valuemax="90" aria-valuenow="0" aria-valuetext="0 degrees" aria-describedby="keyboard-help">
+          <g id="rotor" tabindex="0" role="group" aria-label="Paddle controls. Left and Right turn; Up and Down move." aria-describedby="keyboard-help">
             <circle class="rotor-hit" r="110" fill="transparent" pointer-events="all"/>
             <circle class="rotor-ring" r="88"/>
             <g id="rotation-indicator"><circle class="rotation-handle" cx="88" cy="0" r="9"/></g>
@@ -88,7 +89,7 @@ const ahrefsEnabled = isProduction && site.analytics.ahrefs.enabled && site.anal
           </g>
           <circle id="ball" r="9" class="ball"/>
         </svg>
-        <div id="paused-overlay" class="paused-overlay" hidden><p>Paused.</p><button type="button" id="resume">Resume shot</button></div>
+        <div id="paused-overlay" class="paused-overlay" hidden><p>Paused.</p><span id="pause-detail">Resume when you’re ready.</span><button type="button" id="resume">Resume game</button></div>
       </div>
       <form id="equation-form" class="equation-form" autocomplete="off" aria-label="Paddle equation" hidden>
 
@@ -138,10 +139,10 @@ const ahrefsEnabled = isProduction && site.analytics.ahrefs.enabled && site.anal
 </section>
     <div class="under-game"><div class="secondary-actions"><button id="reset" type="button">Reset puzzle</button><button id="new-puzzle" type="button">New puzzle</button><button id="share" type="button">Copy challenge</button></div></div>
     <p id="share-status" class="share-status" role="status" aria-live="polite"></p>
-    <details class="precision"><summary>Controls</summary><div class="precision-inner"><p id="keyboard-help">Drag around the paddle to turn it, or use A and D. W and S move the paddle up and down. Hold Shift for 1° turns and 1-unit moves instead of 5° turns and 8-unit moves. With the paddle focused, arrow keys also turn it. Space or Enter shoots.</p><p id="speed-help">Speed only changes how quickly the ball travels.</p></div></details>
+    <details class="precision"><summary>Controls</summary><div class="precision-inner"><p id="keyboard-help">A/D or Left/Right turns the paddle. W/S or Up/Down moves it. Hold Shift for 1° turns and 1-unit moves instead of 5° turns and 8-unit moves. You can also drag around the paddle to turn it. Space or Enter shoots.</p><p id="speed-help">Speed only changes how quickly the ball travels.</p></div></details>
 <noscript><p>This game needs JavaScript to play.</p></noscript>
 </main>
-<footer><span>Siddhant Tiwary</span><span class="challenge-label">Puzzle <strong id="challenge-name">first-bounce</strong></span></footer>
+<footer><span>Siddhant Tiwary</span></footer>
 
   <script>
     import '../games/bing-bong/controller.mjs';

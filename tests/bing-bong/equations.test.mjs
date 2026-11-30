@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DIFFICULTIES, BUMPER_LENGTH, BALL_RADIUS, BUMPER_RADIUS, createRound, normalizeMode, rotateBumper, setEquationPose, poseFitsWorld, poseFitsChallenge, setSpeed, launch, retry, playToEnd } from '../../src/games/bing-bong/engine.mjs';
+import { DIFFICULTIES, advanceReady, BUMPER_LENGTH, BALL_RADIUS, BUMPER_RADIUS, createRound, normalizeMode, rotateBumper, setEquationPose, poseFitsWorld, poseFitsChallenge, setSpeed, launch, retry, playToEnd } from '../../src/games/bing-bong/engine.mjs';
 import { parseScalar, evaluateEquation, worldToCartesian, cartesianToWorld } from '../../src/games/bing-bong/equations.mjs';
 
 const world = DIFFICULTIES.easy.world;
 const close = (actual, expected, epsilon = 1e-8) => assert(Math.abs(actual - expected) <= epsilon, `${actual} != ${expected}`);
-const solutionModel = (challenge, offsetX = 0) => {
+const solutionModel = (challenge, offsetX = 0, angle = challenge.solution.angle) => {
   const centre = worldToCartesian(challenge.solution, challenge.world);
-  const m = -Math.tan(challenge.solution.angle * Math.PI / 180);
+  const m = -Math.tan(angle * Math.PI / 180);
   return { kind: 'slope', m, c: centre.y - m * centre.x, x: centre.x + offsetX };
 };
 
@@ -133,8 +133,8 @@ test('a paddle overlapping the launcher or target is rejected without changing s
   }
 });
 
-test('equation solutions work with moved paddle centres on every level and speed', () => {
-  for (const level of Object.keys(DIFFICULTIES)) for (let i = 0; i < 120; i++) for (const speed of [175, 350, 700]) {
+test('Easy equation solutions work with moved paddle centres at every speed', () => {
+  for (const level of ['easy']) for (let i = 0; i < 120; i++) for (const speed of [175, 350, 700]) {
     const round = createRound(`equation-${i}`, level, 'equation');
     const originalChallenge = structuredClone(round.challenge);
     const result = evaluateEquation(solutionModel(round.challenge, 8), round.challenge.world);
@@ -163,8 +163,8 @@ test('equation retry preserves moved pose, speed and trace; reset restores defau
     assert.deepEqual(round.bumper, pose);
     assert.equal(round.speed, 225);
     assert.deepEqual(round.previousTrace, trail);
-    const result = evaluateEquation(solutionModel(round.challenge), round.challenge.world);
-    setEquationPose(round, result.pose); launch(round); playToEnd(round);
+    const solved = solveEquation(round.challenge.seed, level, round.speed);
+    setEquationPose(round, solved.pose); launch(round); playToEnd(round);
     assert.equal(round.phase, 'won');
     const reset = createRound(round.challenge.seed, level, 'equation');
     assert.deepEqual(reset.bumper, initial);
@@ -172,4 +172,42 @@ test('equation retry preserves moved pose, speed and trace; reset restores defau
     assert.equal(reset.mode, 'equation');
     assert.equal(reset.attempts, 0);
   }
+});
+
+// Search is confined to tests; it establishes reachability at multiple phases.
+function solveEquation(seed, level, speed, readyTime = 0) {
+  const offsets = level === 'easy' ? [0] : Array.from({ length: 121 }, (_, i) => (i - 60) / 2);
+  for (const offset of offsets) {
+    const round = createRound(seed, level, 'equation');
+    const result = evaluateEquation(solutionModel(round.challenge, 8, round.challenge.solution.angle + offset), round.challenge.world);
+    if (!result.ok || !setEquationPose(round, result.pose)) continue;
+    advanceReady(round, readyTime);
+    setSpeed(round, speed); launch(round); playToEnd(round);
+    if (round.phase === 'won') return { round, pose: result.pose };
+  }
+  assert.fail(`No equation interception: ${seed}, ${level}, ${speed}, time ${readyTime}`);
+}
+
+test('moving targets remain reachable with a moved equation paddle at multiple times and speeds', () => {
+  for (const level of ['medium', 'hard']) for (let i = 0; i < 12; i++) {
+    for (const start of [0, 1.5, 3.25]) for (const speed of [175, 350, 700]) {
+      const { round } = solveEquation(`equation-moving-${i}`, level, speed, start);
+      assert.equal(round.phase, 'won');
+      assert.equal(round.bounces, 1);
+      assert.equal(round.bumper.x, round.challenge.initial.x + 8);
+    }
+  }
+});
+
+test('equation placement reserves the whole moving target path, not only its current position', () => {
+  const round = createRound('envelope', 'medium', 'equation');
+  const { target, targetMotion: motion } = round.challenge;
+  const endpoint = { x: target.x + motion.axis.x * motion.amplitude, y: target.y + motion.axis.y * motion.amplitude };
+  const pose = { ...endpoint, angle: Math.atan2(motion.axis.y, motion.axis.x) * 180 / Math.PI + 90 };
+  assert.equal(poseFitsWorld(pose, round.challenge.world), true);
+  assert.equal(poseFitsChallenge(pose, { ...round.challenge, targetMotion: undefined }), true, 'base target alone is clear');
+  assert.equal(poseFitsChallenge(pose, round.challenge), false);
+  const snapshot = structuredClone(round);
+  assert.equal(setEquationPose(round, pose), false);
+  assert.deepEqual(round, snapshot);
 });

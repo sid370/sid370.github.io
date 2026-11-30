@@ -1388,21 +1388,6 @@ svg {
   color:var(--deep);
   font-weight:600
 }
-.game-project {
-  margin-top:35px;
-  padding:22px;
-  background:var(--soft-blue);
-  border:1px solid var(--line);
-  border-radius:10px
-}
-.game-project h3 {
-  font-size:2rem;
-  margin-bottom:10px
-}
-.game-copy p {
-  color:var(--muted);
-  font-size:1rem
-}
 .game-art {
   margin-top:22px
 }

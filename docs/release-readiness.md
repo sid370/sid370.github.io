@@ -3,7 +3,7 @@
 ## Implemented
 
 - Broad personal positioning, existing social identities, real Medium links, and preserved navigation anchors.
-- The selected Split homepage layout and approved “Software engineer and tinkerer.” copy. Five reading chapters drive a sticky visual stage, with inline figures on mobile/short windows and without JavaScript.
+- The selected Split homepage layout and approved “Software engineer and tinkerer.” copy. Reading chapters drive a sticky visual stage, with inline figures on mobile/short windows and without JavaScript.
 - The planned series is called Harness Decoded; the experience section includes the founding-engineer role from January to April 2026.
 - Background includes a direct résumé download at `/files/siddhant-tiwary-resume.pdf`, copied unchanged from the supplied PDF. The education section and its search metadata were removed; Contact now uses the same navigation styling as the other links.
 - Public canonical origin, unique page titles/descriptions, Open Graph and X cards, 1200 × 630 share image, and language metadata.
@@ -11,7 +11,7 @@
 - `src/pages/404.astro` generates the not-found page, excluded from the sitemap and marked `noindex`. Its navigation goes home; its skip link stays on the current page.
 - Typed `sitemap.xml` and `robots.txt` routes preserve discovery URLs; the existing IndexNow verification file remains in `public/`. Development and optimized local HTML are `noindex`; the production homepage is indexable.
 - System fonts, Astro-generated hashed assets, native HTML disclosures, and a small TypeScript scroll controller; no server runtime service.
-- Public bing bong route at `/bing-bong/`, including angle/equation modes, Easy/Medium/Hard, retries, and challenge links. Original prototype-only design options are excluded.
+- Public bing bong route at `/bing-bong/`, including angle/equation modes, arrow-key controls, a fixed board, moving targets on Medium/Hard, 20 seconds per shot to aim on Hard, retries, and challenge links. Original prototype-only design options are excluded.
 - Production-only Ahrefs; existing account key retained. Development and optimized local builds contain neither Ahrefs nor a Cloudflare beacon.
 
 ## Local migration

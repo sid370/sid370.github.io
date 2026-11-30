@@ -18,7 +18,7 @@ function initScrollStory() {
     let nearest = chapters[0];
     let distance = Infinity;
 
-    // Read geometry together, before changing the stage. Five chapters keep this
+    // Read geometry together, before changing the stage. A small chapter list keeps this
     // inexpensive, including fast scrolls, reverse scrolls, and expanded details.
     for (const chapter of chapters) {
       const box = chapter.getBoundingClientRect();

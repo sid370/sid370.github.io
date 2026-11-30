@@ -1,0 +1,33 @@
+---
+import Writing from './Writing.astro';
+import Projects from './Projects.astro';
+import About from './About.astro';
+---
+
+<div class="chapter-index page-wrap">
+      <p>Explore the page</p>
+      <nav aria-label="Page chapters">
+        <a data-chapter-link href="#blogs">Sandboxing</a>
+        <a data-chapter-link href="#cache">Caching</a>
+        <a data-chapter-link href="#projects">The Feed</a>
+        <a data-chapter-link href="#harness">Harness Decoded</a>
+        <a data-chapter-link href="#about">Background</a>
+      </nav>
+    </div>
+<div class="split-layout page-wrap">
+  <div class="narrative">
+    <Writing />
+    <Projects />
+    <About />
+  </div>
+<aside class="visual-rail" aria-hidden="true">
+        <div class="sticky-stage">
+          <div class="stage-status"><span class="stage-marker" aria-hidden="true"></span><span id="stage-label">Writing · Sandboxing</span></div>
+          <div id="stage-content" aria-hidden="true"></div>
+          <div class="stage-footer"><span>Siddhant Tiwary</span><span>Writing &amp; experiments</span></div>
+        </div>
+      </aside>
+</div>
+<script>
+  import '../../scripts/scroll-story';
+</script>

@@ -36,11 +36,13 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Check Astro and TypeScript
         run: bun run check
+      - name: Test game physics and equations
+        run: bun run test:game
       - name: Build production site
         run: bun run build
       - name: Check public output
         run: bun run check:site
-      # Publish only Astro's checked output; source and local experiments stay out.
+      # Publish only Astro's checked output; tests and source stay out.
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:

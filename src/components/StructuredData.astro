@@ -13,6 +13,8 @@ const homeUrl = `${site.origin}/`;
 const authorId = `${homeUrl}#siddhant`;
 const websiteId = `${homeUrl}#website`;
 const isHome = canonical === homeUrl;
+const isGame = canonical === `${homeUrl}bing-bong/`;
+const gameId = `${homeUrl}bing-bong/#game`;
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -43,7 +45,7 @@ const structuredData = {
       name: title,
       description,
       isPartOf: { '@id': websiteId },
-      mainEntity: { '@id': authorId },
+      mainEntity: { '@id': isGame ? gameId : authorId },
       ...(isHome ? {
         hasPart: blogs.map((article) => ({
           '@type': 'BlogPosting',
@@ -54,6 +56,19 @@ const structuredData = {
         })),
       } : {}),
     },
+    ...(isGame ? [{
+      '@type': 'VideoGame',
+      '@id': gameId,
+      name: 'bing bong',
+      url: canonical,
+      description,
+      genre: ['Puzzle', 'Physics'],
+      gamePlatform: 'Web browser',
+      playMode: 'SinglePlayer',
+      inLanguage: 'en',
+      author: { '@id': authorId },
+      isAccessibleForFree: true,
+    }] : []),
   ],
 };
 const json = JSON.stringify(structuredData).replace(/</g, '\\u003c');

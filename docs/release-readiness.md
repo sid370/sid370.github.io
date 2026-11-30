@@ -3,14 +3,15 @@
 ## Implemented
 
 - Broad personal positioning, existing social identities, real Medium links, and preserved navigation anchors.
-- A compact personal notebook, an About link beside the writing invitation, both articles shown directly, and article titles before their artwork on small screens.
+- The selected Split homepage layout and approved “Software engineer and tinkerer.” copy. Five reading chapters drive a sticky visual stage, with inline figures on mobile/short windows and without JavaScript.
 - The planned series is called Harness Decoded; the experience section includes the founding-engineer role from January to April 2026.
 - Background includes a direct résumé download at `/files/siddhant-tiwary-resume.pdf`, copied unchanged from the supplied PDF. The education section and its search metadata were removed; Contact now uses the same navigation styling as the other links.
 - Public canonical origin, unique page titles/descriptions, Open Graph and X cards, 1200 × 630 share image, and language metadata.
-- Person + WebSite + ProfilePage structured data. Its published-work references point to the actual Medium URLs and dates; the planned series is not marked as published.
+- Person + WebSite + ProfilePage structured data, plus WebPage + VideoGame metadata for bing bong. Its published-work references point to the actual Medium URLs and dates; the planned series is not marked as published.
 - `src/pages/404.astro` generates the not-found page, excluded from the sitemap and marked `noindex`. Its navigation goes home; its skip link stays on the current page.
 - Typed `sitemap.xml` and `robots.txt` routes preserve discovery URLs; the existing IndexNow verification file remains in `public/`. Development and optimized local HTML are `noindex`; the production homepage is indexable.
-- System fonts, Astro-generated hashed CSS, and native HTML disclosures; no custom homepage JavaScript or server runtime service.
+- System fonts, Astro-generated hashed assets, native HTML disclosures, and a small TypeScript scroll controller; no server runtime service.
+- Public bing bong route at `/bing-bong/`, including angle/equation modes, Easy/Medium/Hard, retries, and challenge links. Original prototype-only design options are excluded.
 - Production-only Ahrefs; existing account key retained. Development and optimized local builds contain neither Ahrefs nor a Cloudflare beacon.
 
 ## Local migration
@@ -21,7 +22,7 @@ The original Jekyll source is backed up outside the website repository.
 
 Use `bun install --frozen-lockfile`, then `bun run dev` for localhost port 4000. `bun run check`, `bun run build`, and `bun run check:site` validate the production output in `dist/`. For an optimized browser preview without analytics, run `bun run build:local`, stop any server already using port 4000, then run `bun run preview:local`. This serves `dist-local/`, built with the `local-preview` mode; it is not a production publication artifact.
 
-The deployment workflow builds and validates `dist/` before uploading it as a GitHub Pages artifact. GitHub Pages now uses the Actions workflow instead of its former branch/Jekyll build. The domain/CNAME, DNS, and existing deployment environment protections are preserved. The release checker rejects localhost links and the local game card in production output; the game sandbox remains outside this repository.
+The deployment workflow builds and validates `dist/` before uploading it as a GitHub Pages artifact. GitHub Pages now uses the Actions workflow instead of its former branch/Jekyll build. The domain/CNAME, DNS, and existing deployment environment protections are preserved. The release checker rejects localhost links and validates the public game route, controls, metadata, and sitemap entry. The original sandbox stays outside this repository; the selected game implementation is now versioned with the site.
 
 ## Analytics choices
 
@@ -40,6 +41,8 @@ View stats in [Ahrefs Dashboard](https://app.ahrefs.com/dashboard), opening Web 
 The résumé downloads as a same-origin PDF. A dedicated résumé-download metric is not configured: generic link collection should not be described as verified download reporting. Any future click event would measure the click, not proof that the file finished downloading.
 
 Use stable campaign links when sharing, for example `?utm_source=linkedin&utm_medium=social&utm_campaign=harness_refund_01`. X uses `utm_source=x`. Use `utm_content` only to distinguish real post variants. Keep internal links clean. This convention is ready for future distribution, not a claim about current traffic.
+
+Detailed game events remain in browser memory, capped at 500 records and cleared on reload. They have no network transport, cookies, persistent IDs, or storage writes. The `?debug=1` panel describes this as game-session data; production pageview analytics are separate. Game visits can appear in existing site analytics, but audience-wide win, retry, or retention reporting is not implemented.
 
 ## Confirmed hosting and next account steps
 

@@ -20,7 +20,7 @@ const {
 } = Astro.props;
 const canonical = new URL(canonicalPath.replace(/index\.html$/, ''), site.origin).href;
 const socialImage = `${site.origin}/assets/og-image.png`;
-const imageAlt = 'Siddhant Tiwary. Full-time engineer. Always tinkering.';
+const imageAlt = 'Siddhant Tiwary. Software engineer and tinkerer.';
 const ahrefsEnabled = isProduction && site.analytics.ahrefs.enabled && site.analytics.ahrefs.key !== '';
 ---
 <!DOCTYPE html>
@@ -58,7 +58,7 @@ const ahrefsEnabled = isProduction && site.analytics.ahrefs.enabled && site.anal
 </head>
 <body data-analytics={ahrefsEnabled ? 'ahrefs' : 'off'}>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header page-wrap"><a class="site-brand" href="/#main" aria-label="Siddhant Tiwary, home"><span class="brand-mark" aria-hidden="true">st.</span><span>Siddhant<br />Tiwary</span></a><nav class="site-nav" aria-label="Primary"><a href="/#blogs">Writing</a><a href="/#projects">Experiments</a><a href="/#about">About</a><a href="/#connect">Contact</a></nav></header>
+  <header class="site-header"><a class="site-brand" href="/#main" aria-label="Siddhant Tiwary, home"><span class="brand-mark" aria-hidden="true">st.</span><span>Siddhant<br />Tiwary</span></a><nav class="site-nav" aria-label="Primary"><a href="/#blogs">Writing</a><a href="/#projects">Experiments</a><a href="/#about">About</a><a href="/#connect">Contact</a></nav></header>
   <main id="main"><slot /></main>
   <footer class="site-footer page-wrap"><a href="/#main">Back to top</a><p>Siddhant Tiwary</p></footer>
   <Analytics />

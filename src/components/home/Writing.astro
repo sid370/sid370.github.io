@@ -1,20 +1,34 @@
 ---
 import { blogs } from '../../data/blogs';
 ---
-<section id="blogs" class="writing-section page-wrap" aria-labelledby="writing-title">
-  <div class="section-heading"><div><p class="eyebrow">Writing</p><h2 id="writing-title">Notes on building software.</h2></div></div>
-  <div class="writing-list">
-    {blogs.map((b) => (
-    <article class="writing-entry">
-      <div class={`article-art art-${b.category}`} aria-hidden="true">
-        {b.category === 'agents' ? (<Fragment>
-        <span class="art-label">a smaller world</span><div class="boundary-outer"><div class="boundary-inner"><span class="command-mark">&gt;_</span><span class="boundary-caption">room to run</span></div></div><span class="art-note">with a boundary</span>
-        </Fragment>) : (<Fragment>
-        <span class="art-label">some things change</span><div class="cache-sketch"><span class="cache-value">yesterday</span><span class="cache-refresh">today</span></div><span class="art-note">the cache didn't get the memo</span>
-        </Fragment>)}
-      </div>
-      <div class="article-copy"><p class="article-meta">{b.topic} <span aria-hidden="true">/</span> <time datetime={b.date}>{b.dateLabel}</time></p><h3><a href={b.url} target="_blank" rel="noopener noreferrer">{b.title}</a></h3><p>{b.summary}</p><a class="text-link" href={b.url} target="_blank" rel="noopener noreferrer">Read on Medium<span class="sr-only">: {b.title}</span></a></div>
-    </article>
-    ))}
-  </div>
-</section>
+{blogs.map((blog) => (
+  <article class="chapter" id={blog.category === 'agents' ? 'blogs' : 'cache'} data-chapter data-label={`Writing · ${blog.category === 'agents' ? 'Sandboxing' : 'Cache invalidation'}`} aria-labelledby={`${blog.category}-title`}>
+    <p class="eyebrow section-kicker">Writing</p>
+    <p class="meta">{blog.topic} <span aria-hidden="true">/</span> <time datetime={blog.date}>{blog.dateLabel}</time></p>
+    <h2 id={`${blog.category}-title`}><a href={blog.url} target="_blank" rel="noopener noreferrer">{blog.title}</a></h2>
+    <p>{blog.summary}</p>
+    <a class="text-link" href={blog.url} target="_blank" rel="noopener noreferrer">Read on Medium<span class="sr-only">: {blog.title}</span></a>
+    {blog.category === 'agents' ? (
+<figure class="chapter-visual sandbox-visual">
+            <div class="visual-heading"><span class="eyebrow">Execution &amp; boundaries</span><h3>File and<br>network access.</h3></div>
+            <div class="sandbox-diagram" aria-hidden="true">
+              <div class="host-label">Host environment</div>
+              <div class="host-access"><span>Files</span><span>Network</span></div>
+              <div class="sandbox-boundary"><div class="boundary-label">Configured boundary</div><div class="command"><span class="prompt">&gt;_</span><span>Shell command</span></div><div class="allowed-label">Sandboxed execution</div></div>
+            </div>
+            <figcaption>File and network access depend on the sandbox configuration.</figcaption>
+          </figure>
+    ) : (
+<figure class="chapter-visual cache-visual">
+            <div class="visual-heading"><span class="eyebrow">Backend systems</span><h3>Keeping the<br>cache current.</h3></div>
+            <div class="cache-diagram" aria-hidden="true">
+              <div class="cache-source"><span>Source data</span><strong>today</strong></div>
+              <div class="cache-path"></div>
+              <div class="cache-comparison"><div class="cache-card stale"><span>Before invalidation</span><strong>yesterday</strong><small>Cached value</small></div><div class="cache-card fresh"><span>After a fresh read</span><strong>today</strong><small>Updated value</small></div></div>
+              <div class="cache-methods"><span>Manual</span><span>Request-scoped</span><span>Tag-based</span></div>
+            </div>
+            <figcaption>Three approaches to deciding which cached values to invalidate.</figcaption>
+          </figure>
+    )}
+  </article>
+))}

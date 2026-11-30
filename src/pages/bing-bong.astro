@@ -3,8 +3,7 @@ import Analytics from '../components/Analytics.astro';
 import StructuredData from '../components/StructuredData.astro';
 import { site } from '../data/site';
 import { isProduction } from '../lib/environment';
-import '../games/bing-bong/one-more-bounce.css';
-import '../games/bing-bong/tabletop.css';
+import Game from '../../external/bing-bong/src/components/Game.astro';
 
 const title = 'bing bong · Siddhant Tiwary';
 const description = 'Turn and move a paddle to bounce the ball into the target. Play with angles or equations across three difficulty levels.';
@@ -43,110 +42,11 @@ const ahrefsEnabled = isProduction && site.analytics.ahrefs.enabled && site.anal
   <meta name="twitter:image" content={socialImage} />
   <meta name="twitter:image:alt" content={imageAlt} />
   <title>{title}</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/orbit.svg" />
   <StructuredData title={title} description={description} canonical={canonical} />
 </head>
 <body data-mode="angle" data-difficulty="easy" data-analytics={ahrefsEnabled ? 'ahrefs' : 'off'}>
-<a class="skip-link" href="#main">Skip to the game</a>
-<header class="topbar"><a class="home-link" href="/">Siddhant Tiwary</a><a class="experiments-link" href="/#projects">Experiments</a></header>
-<main id="main">
-<div class="intro"><h1>bing <em>bong</em><span aria-hidden="true">.</span></h1><p class="how-to" id="instructions">Turn the paddle to bounce the ball into the target.</p></div>
-<section class="game" aria-label="bing bong game">
-<div class="settings-toolbar">      <div class="game-settings mode-settings">
-        <span class="settings-label" id="mode-label">Mode</span>
-        <div class="mode-control" role="group" aria-labelledby="mode-label">
-          <button type="button" data-mode="angle" aria-pressed="true">Angle</button>
-          <button type="button" data-mode="equation" aria-pressed="false">Equation</button>
-        </div>
-      </div>
-      <div class="game-settings">
-        <span class="settings-label" id="difficulty-label">Difficulty</span>
-        <div class="difficulty-control" role="group" aria-labelledby="difficulty-label" aria-describedby="difficulty-help">
-          <button type="button" data-difficulty="easy" aria-pressed="true">Easy</button>
-          <button type="button" data-difficulty="medium" aria-pressed="false">Medium</button>
-          <button type="button" data-difficulty="hard" aria-pressed="false">Hard</button>
-        </div>
-      </div>
-</div>
-<p class="difficulty-help" id="difficulty-help">Easy: stationary target. Take your time to aim.</p>
-<div class="game-meta"><span class="board-tip">Drag the paddle to turn</span><div class="shot-meta"><span id="aim-timer" class="aim-timer" role="timer" aria-live="off" aria-label="Time to take a shot" hidden>Aim <span id="aim-time">20s</span><span id="aim-clock-state"></span></span><span id="shots-label">3 shots left</span><ol class="shots" aria-hidden="true"><li>1</li><li>2</li><li>3</li></ol></div></div>
-<div class="play-area">      <div class="board-wrap">
-        <svg id="board" viewBox="0 0 800 480" role="group" tabindex="0" aria-label="Game board. Use A/D or Left/Right to turn, W/S or Up/Down to move, and Space or Enter to shoot." aria-describedby="instructions keyboard-help">
-          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c8d2e4"/></pattern></defs>
-          <rect id="grid-background" width="800" height="480" fill="url(#grid)"/>
-          <g id="coordinate-grid" pointer-events="none" aria-hidden="true"></g>
-          <path id="equation-line" class="equation-line" d="" pointer-events="none" aria-hidden="true"/>
-          <path id="launch-line" class="launch-line" d=""/>
-          <path id="previous-trail" class="previous-trail" d=""/>
-          <path id="current-trail" class="current-trail" d=""/>
-          <g id="target"><circle class="target-halo" r="38"/><circle class="target-ring" r="26"/><circle class="target-centre" r="7"/><path class="target-spark" d="M0-49v-7M0 49v7M-49 0h-7M49 0h7"/></g>
-          <g id="launcher"><circle r="23" class="launcher-halo"/><circle r="12" class="launcher-core"/><path d="M31 0h24m-8-7 8 7-8 7" class="launch-arrow"/></g>
-          <g id="rotor" tabindex="0" role="group" aria-label="Paddle controls. Left and Right turn; Up and Down move." aria-describedby="keyboard-help">
-            <circle class="rotor-hit" r="110" fill="transparent" pointer-events="all"/>
-            <circle class="rotor-ring" r="88"/>
-            <g id="rotation-indicator"><circle class="rotation-handle" cx="88" cy="0" r="9"/></g>
-            <g id="bumper" class="bumper"><line class="bumper-shadow" x1="-63" y1="4" x2="63" y2="4"/><line class="bumper-line" x1="-63" x2="63"/><line class="bumper-shine" x1="-53" y1="-3" x2="53" y2="-3"/><circle r="5" class="bumper-grip"/></g>
-          </g>
-          <circle id="ball" r="9" class="ball"/>
-        </svg>
-        <div id="paused-overlay" class="paused-overlay" hidden><p>Paused.</p><span id="pause-detail">Resume when you’re ready.</span><button type="button" id="resume">Resume game</button></div>
-      </div>
-      <form id="equation-form" class="equation-form" autocomplete="off" aria-label="Paddle equation" hidden>
-
-        <div class="equation-fields">
-          <label class="equation-kind-label" for="equation-kind">Equation
-            <select id="equation-kind" aria-describedby="equation-help">
-              <option value="slope">y = mx + c</option>
-              <option value="vertical">x = k</option>
-            </select>
-          </label>
-          <div class="slope-fields">
-            <label for="equation-m">m · slope<input id="equation-m" type="text" maxlength="40" value="0" spellcheck="false" aria-describedby="equation-help equation-error"></label>
-            <label for="equation-c">c · intercept<input id="equation-c" type="text" maxlength="40" value="0" spellcheck="false" aria-describedby="equation-help equation-error"></label>
-          </div>
-          <label for="equation-x">x · centre<input id="equation-x" type="text" maxlength="40" value="0" spellcheck="false" aria-describedby="coordinate-help equation-error"></label>
-          <div class="vertical-fields" hidden>
-            <label for="equation-y">y · centre<input id="equation-y" type="text" maxlength="40" value="0" spellcheck="false" aria-describedby="coordinate-help equation-error"></label>
-          </div>
-        </div>
-
-        <div class="equation-summary">
-          <div class="equation-reading"><output id="equation-formula" for="equation-kind equation-m equation-c equation-x equation-y">y = 0</output><span id="equation-coordinates">Centre: (0, 0)</span></div>
-          <button id="equation-apply" type="submit">Apply equation</button>
-        </div>
-        <details class="equation-guide"><summary>How the numbers work</summary>        <p id="equation-help" class="equation-help">Choose m and c, then choose x. The paddle’s height is y = mx + c.</p>        <p id="coordinate-help" class="coordinate-help">The origin (0, 0) is the centre of the board. Positive x goes right; positive y goes up.</p></details>
-        <p id="equation-error" class="equation-error" role="status" aria-live="polite"></p>
-      </form></div>
-      <div class="controls">
-        <div class="angle-control" aria-label="Paddle controls">
-          <div class="paddle-control-row">
-            <div class="control-label"><span>Angle</span><output id="angle-value" aria-label="Paddle angle">0°</output></div>
-            <div class="angle-row"><button id="rotate-left" class="angle-step" type="button" aria-label="Turn paddle counterclockwise (A)">A</button><button id="rotate-right" class="angle-step" type="button" aria-label="Turn paddle clockwise (D)">D</button></div>
-          </div>
-          <div class="paddle-control-row">
-            <div class="control-label"><span>Height</span><output id="height-value" aria-label="Paddle height">0</output></div>
-            <div class="angle-row"><button id="move-up" class="angle-step" type="button" aria-label="Move paddle up (W)">W</button><button id="move-down" class="angle-step" type="button" aria-label="Move paddle down (S)">S</button></div>
-          </div>
-        </div>
-        <div class="speed-control">
-          <label class="control-label" for="speed">Speed <output id="speed-value" for="speed">1×</output></label>
-          <input id="speed" type="range" min="175" max="700" step="25" value="350" aria-describedby="speed-help">
-        </div>
-        <div class="launch-control"><button id="shoot" class="shoot" type="button">Take a shot <span aria-hidden="true">●</span></button><span class="shoot-hint">Space or Enter</span></div>
-        <button id="pause" class="pause-button" type="button" hidden>Pause</button>
-      </div>
-      <div class="result-row"><p id="status" role="status" aria-live="polite">Turn the paddle, then take a shot.</p><span id="trace-label" hidden>Your last shot</span></div>
-</section>
-    <div class="under-game"><div class="secondary-actions"><button id="reset" type="button">Reset puzzle</button><button id="new-puzzle" type="button">New puzzle</button><button id="share" type="button">Copy challenge</button></div></div>
-    <p id="share-status" class="share-status" role="status" aria-live="polite"></p>
-    <details class="precision"><summary>Controls</summary><div class="precision-inner"><p id="keyboard-help">A/D or Left/Right turns the paddle. W/S or Up/Down moves it. Hold Shift for 1° turns and 1-unit moves instead of 5° turns and 8-unit moves. You can also drag around the paddle to turn it. Space or Enter shoots.</p><p id="speed-help">Speed only changes how quickly the ball travels.</p></div></details>
-<noscript><p>This game needs JavaScript to play.</p></noscript>
-</main>
-<footer><span>Siddhant Tiwary</span></footer>
-
-  <script>
-    import '../games/bing-bong/controller.mjs';
-  </script>
+  <Game homeUrl="/" />
   <Analytics />
 </body>
 </html>

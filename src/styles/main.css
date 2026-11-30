@@ -1341,19 +1341,11 @@ svg {
   flex-shrink:0
 }
 .brand-mark {
-  display:grid;
-  place-items:center;
-  transform:rotate(-5deg);
+  display:block;
   width:49px;
   height:50px;
-  border:1.5px solid var(--ink);
-  border-radius:4px 13px 4px 4px;
-  font-family:var(--serif);
-  font-size:2rem;
-  font-weight:700;
-  color:var(--blue);
-  background:#fff;
-  padding-bottom:4px
+  object-fit:contain;
+  flex-shrink:0
 }
 .chapter-index nav a {
   display:inline-flex;
@@ -1402,8 +1394,7 @@ html:not(.is-enhanced) .chapter>p:not(.eyebrow):not(.meta) {
   }
   .brand-mark {
     width:40px;
-    height:42px;
-    font-size:1.7rem
+    height:42px
   }
   .site-header {
     gap:16px

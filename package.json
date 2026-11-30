@@ -12,7 +12,7 @@
     "dev:stop": "astro dev stop",
     "dev:status": "astro dev status",
     "check": "astro check",
-    "test:game": "node --test tests/bing-bong/*.test.mjs",
+    "test:game": "node --test external/bing-bong/tests/*.test.mjs",
     "build": "astro build",
     "build:local": "astro build --mode local-preview --outDir dist-local",
     "preview": "astro preview",

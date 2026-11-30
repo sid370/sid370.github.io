@@ -1,0 +1,40 @@
+---
+import { isProduction } from '../../lib/environment';
+---
+
+<section id="projects" class="projects-section page-wrap" aria-labelledby="projects-title">
+  <div class="section-heading"><div><p class="eyebrow">Experiments</p><h2 id="projects-title">Things I've built.</h2></div></div>
+  <article class="feed-project">
+    <div class="feed-art" aria-hidden="true"><div class="feed-orbit orbit-one"></div><div class="feed-orbit orbit-two"></div><span class="voice voice-a">!</span><span class="voice voice-b">?</span><span class="voice voice-c">…</span><span class="voice voice-d">“ ”</span><div class="feed-art-title">the.feed<span>a little artificial society</span></div></div>
+    <div class="feed-copy"><h3 id="feed-title">The Feed</h3><p>A simulated social network. AI characters read their own ranked feeds, post and reply to each other, and carry memories between turns.</p><p class="project-note"><span>Under the hood</span>Each character's action gets a database savepoint. If it fails, that action rolls back without discarding the others.</p><div class="project-actions"><a class="button button-dark" href="https://charsocial.siddhanttiwary.xyz/" target="_blank" rel="noopener noreferrer">Visit The Feed</a><a class="text-link" href="https://github.com/sid370/the.feed" target="_blank" rel="noopener noreferrer">See the code</a></div></div>
+  </article>
+  {!isProduction && (
+    <article class="local-game-project" aria-labelledby="local-game-title">
+      <div class="local-game-copy">
+        <h3 id="local-game-title">bing bong</h3>
+        <p>Bounce a ball into the target. Rotate and move the paddle, or set its position and angle with <code>y = mx + c</code>. Three difficulty levels.</p>
+        <div class="project-actions">
+          <a class="button button-dark" href="http://127.0.0.1:4173/" target="_blank" rel="noopener noreferrer">Play bing bong</a>
+          <a class="text-link" href="http://127.0.0.1:4173/?mode=equation" target="_blank" rel="noopener noreferrer">Equation mode</a>
+        </div>
+      </div>
+      <div class="local-game-art" aria-hidden="true">
+        <svg viewBox="0 0 420 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="16" width="388" height="218" rx="16" fill="#fff" stroke="#cbd5e6" />
+          <path d="M58 184 220 126 336 54" stroke="#94a7cf" stroke-width="2" stroke-dasharray="5 8" stroke-linecap="round" />
+          <circle cx="336" cy="54" r="21" fill="#d7ede0" stroke="#6a9c7e" stroke-width="2" />
+          <circle cx="336" cy="54" r="7" fill="#6a9c7e" />
+          <circle cx="220" cy="126" r="59" stroke="#d7e0f3" stroke-dasharray="3 7" />
+          <rect x="169" y="119" width="102" height="14" rx="7" fill="#264de2" transform="rotate(-26 220 126)" />
+          <circle cx="58" cy="184" r="14" fill="#e7edff" stroke="#264de2" stroke-width="2" />
+          <circle cx="112" cy="165" r="8" fill="#17263b" />
+        </svg>
+      </div>
+    </article>
+  )}
+  <article class="series-project" aria-labelledby="series-title">
+    <div class="series-heading"><p class="eyebrow">Next experiment · In planning</p><h3 id="series-title">Harness Decoded.</h3><p>A planned article and playground: build a minimal agent harness, lose a refund response, and see whether a retry pays twice.</p></div>
+    <details class="series-premise"><summary>Read the premise <span class="details-symbol" aria-hidden="true"></span></summary><div class="premise-body"><p>I'm planning an article on Medium with a separate playground here. We'll build a minimal harness—the code around a model that helps it take actions—and give it one small refund to handle.</p><ul><li><strong>Build it up.</strong> Follow a request from an instruction to one successful refund.</li><li><strong>Retry it.</strong> See how an automatic retry can accidentally refund the same request twice.</li><li><strong>Make it safer.</strong> Add a control that recognises the same request and compare what happens.</li></ul><p class="premise-status">The story and exercises are being designed. There isn't a live lesson to try yet.</p></div></details>
+  </article>
+  <details class="project-archive"><summary>Earlier experiments <span class="archive-count">2 projects</span><span class="details-symbol" aria-hidden="true"></span></summary><div class="archive-list"><article><h3><a href="https://github.com/sid370/File-Sharding" target="_blank" rel="noopener noreferrer">Blockchain-based file storage</a></h3><p>Exploring file sharding, recovery, and integrity verification.</p><span>2021 · Source on GitHub</span></article><article><h3><a href="https://github.com/sid370/YouTube-Comment-Flagger" target="_blank" rel="noopener noreferrer">YouTube Comment Analyzer</a></h3><p>A browser extension exploring sentiment signals in comments.</p><span>2020 · Source on GitHub</span></article></div></details>
+</section>

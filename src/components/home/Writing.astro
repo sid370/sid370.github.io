@@ -1,0 +1,20 @@
+---
+import { blogs } from '../../data/blogs';
+---
+<section id="blogs" class="writing-section page-wrap" aria-labelledby="writing-title">
+  <div class="section-heading"><div><p class="eyebrow">Writing</p><h2 id="writing-title">Notes on building software.</h2></div></div>
+  <div class="writing-list">
+    {blogs.map((b) => (
+    <article class="writing-entry">
+      <div class={`article-art art-${b.category}`} aria-hidden="true">
+        {b.category === 'agents' ? (<Fragment>
+        <span class="art-label">a smaller world</span><div class="boundary-outer"><div class="boundary-inner"><span class="command-mark">&gt;_</span><span class="boundary-caption">room to run</span></div></div><span class="art-note">with a boundary</span>
+        </Fragment>) : (<Fragment>
+        <span class="art-label">some things change</span><div class="cache-sketch"><span class="cache-value">yesterday</span><span class="cache-refresh">today</span></div><span class="art-note">the cache didn't get the memo</span>
+        </Fragment>)}
+      </div>
+      <div class="article-copy"><p class="article-meta">{b.topic} <span aria-hidden="true">/</span> <time datetime={b.date}>{b.dateLabel}</time></p><h3><a href={b.url} target="_blank" rel="noopener noreferrer">{b.title}</a></h3><p>{b.summary}</p><a class="text-link" href={b.url} target="_blank" rel="noopener noreferrer">Read on Medium<span class="sr-only">: {b.title}</span></a></div>
+    </article>
+    ))}
+  </div>
+</section>

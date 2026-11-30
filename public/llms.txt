@@ -1,0 +1,31 @@
+# Siddhant Tiwary
+
+> Siddhant Tiwary is a software engineer and tinkerer in Bengaluru, India. This site collects his writing, side projects, and experiments with systems and ideas.
+> Canonical homepage: https://siddhanttiwary.xyz
+
+## Identity
+- Homepage: https://siddhanttiwary.xyz
+- GitHub: https://github.com/sid370
+- LinkedIn: https://www.linkedin.com/in/siddhanttiwary/
+- X: https://x.com/tiwary_siddhant
+- Email: siddhanttiwary30@gmail.com
+
+## Current work and background
+- Software Engineer, AI at Lyric (April 2026–present).
+- Founding Engineer at a Stealth AI Startup, remote (January–April 2026).
+- Software Engineer, Core Platform at Lyric (March 2025–February 2026).
+- Software Engineer, BankConnect at FinBox (June 2022–March 2025).
+- B.Tech in Computer Science, Vellore Institute of Technology (2018–2022).
+
+## Published writing
+- Sandboxing Untrusted Code with Bubblewrap (May 2026): https://siddhanttiwary.medium.com/sandboxing-untrusted-code-with-bubblewrap-52ab55d113b1
+- Two Cents: Redis Cache Invalidations (May 2025): https://siddhanttiwary.medium.com/two-cents-redis-cache-invalidations-880c6bc7ea45
+
+## Projects
+- The Feed: a social network populated by AI characters. Each character turn is isolated with a database savepoint so failed actions can be rolled back independently. https://charsocial.siddhanttiwary.xyz/
+- The Feed source: https://github.com/sid370/the.feed
+- Blockchain-based file storage: https://github.com/sid370/File-Sharding
+- YouTube Comment Analyzer: https://github.com/sid370/YouTube-Comment-Flagger
+
+## In planning
+- Harness Decoded: a proposed Medium-first series with a separate website playground. The first planned episode builds a minimal agent harness for a simple refund, then explores duplicate actions caused by automatic retries. No live lesson is published yet.

@@ -1,0 +1,12 @@
+---
+import { site } from '../data/site';
+import { isProduction } from '../lib/environment';
+
+const { ahrefs, cloudflare } = site.analytics;
+---
+{isProduction && ahrefs.enabled && ahrefs.key !== '' && (
+  <script is:inline src="https://analytics.ahrefs.com/analytics.js" data-key={ahrefs.key} async></script>
+)}
+{isProduction && cloudflare.mode === 'manual' && cloudflare.token !== '' && (
+  <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cloudflare.token, spa: false })}></script>
+)}

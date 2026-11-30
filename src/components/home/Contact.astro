@@ -1,0 +1,4 @@
+---
+import { site } from '../../data/site';
+---
+<section id="connect" class="connect-section" aria-labelledby="connect-title"><div class="page-wrap connect-inner"><div><h2 id="connect-title">Say<br><em>hello.</em></h2></div><div class="connect-copy"><a class="email-link" href={`mailto:${site.author.email}`}>{site.author.email}</a><ul class="social-list" role="list">{site.socialLinks.map((s) => (<li><a href={s.url} target="_blank" rel="me noopener noreferrer">{s.label}</a></li>))}</ul></div></div></section>

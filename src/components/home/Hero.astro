@@ -1,0 +1,23 @@
+---
+import { isProduction } from '../../lib/environment';
+---
+
+<header class="hero page-wrap">
+  <div class="hero-copy">
+    <h1>Full-time<br>engineer.<br><em>Always tinkering.</em></h1>
+    <p class="hero-intro">I'm Siddhant, a software engineer at <a href="https://lyric.tech/" target="_blank" rel="noopener noreferrer">Lyric</a> in Bengaluru. I work on backend systems and AI tools, including the sandboxes that run generated code.</p>
+    <ul class="hero-socials" aria-label="Find me online" role="list"><li><a href="https://github.com/sid370" target="_blank" rel="me noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/siddhanttiwary/" target="_blank" rel="me noopener noreferrer">LinkedIn</a></li><li><a href="https://x.com/tiwary_siddhant" target="_blank" rel="me noopener noreferrer">X</a></li></ul>
+    <div class="hero-actions"><a class="button button-primary" href="#blogs">Read my writing</a><a class="text-link" href="#about">A little about me</a></div>
+  </div>
+  <aside id="workbench" class="workbench" aria-labelledby="workbench-title">
+    <div class="workbench-top"><h2 id="workbench-title">On the workbench</h2><svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2v36M2 20h36M7 7l26 26M33 7 7 33"/></svg></div>
+    <dl class="notebook-snapshot">
+      <div><dt><a href="#feed-title">The Feed</a></dt><dd>AI characters with their own feeds, memories and conversations.</dd></div>
+      {!isProduction ? (
+        <div><dt><a href="#local-game-title">bing bong</a></dt><dd>A bounce puzzle where you can place the paddle with an equation.</dd></div>
+      ) : (
+        <div><dt><a href="#blogs">Writing</a></dt><dd>Practical notes on Redis invalidation and sandboxing untrusted code.</dd></div>
+      )}
+    </dl>
+  </aside>
+</header>

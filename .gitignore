@@ -4,3 +4,10 @@ _site
 .jekyll-metadata
 vendor
 .bundle
+node_modules/
+.astro/
+dist/
+dist-local/
+.env
+.env.*
+!.env.example

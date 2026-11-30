@@ -1,0 +1,62 @@
+---
+import { blogs } from '../data/blogs';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+}
+
+const { title, description, canonical } = Astro.props;
+const homeUrl = `${site.origin}/`;
+const authorId = `${homeUrl}#siddhant`;
+const websiteId = `${homeUrl}#website`;
+const isHome = canonical === homeUrl;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': authorId,
+      name: site.author.name,
+      url: homeUrl,
+      description: site.description,
+      jobTitle: 'Software Engineer, AI',
+      worksFor: { '@type': 'Organization', name: 'Lyric', url: 'https://lyric.tech/' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Vellore Institute of Technology', url: 'https://vit.ac.in/' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' },
+      sameAs: site.socialLinks.filter((profile) => profile.url !== '').map((profile) => profile.url),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: homeUrl,
+      name: site.title,
+      description: site.description,
+      inLanguage: 'en',
+      publisher: { '@id': authorId },
+    },
+    {
+      '@type': isHome ? 'ProfilePage' : 'WebPage',
+      '@id': `${canonical}#page`,
+      url: canonical,
+      name: title,
+      description,
+      isPartOf: { '@id': websiteId },
+      mainEntity: { '@id': authorId },
+      ...(isHome ? {
+        hasPart: blogs.map((article) => ({
+          '@type': 'BlogPosting',
+          headline: article.title,
+          url: article.url,
+          datePublished: article.date,
+          author: { '@id': authorId },
+        })),
+      } : {}),
+    },
+  ],
+};
+const json = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+---
+<script is:inline type="application/ld+json" set:html={json}></script>

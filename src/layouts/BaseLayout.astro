@@ -1,0 +1,66 @@
+---
+import Analytics from '../components/Analytics.astro';
+import StructuredData from '../components/StructuredData.astro';
+import { site } from '../data/site';
+import { isProduction } from '../lib/environment';
+import '../styles/main.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  canonicalPath?: string;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  noindex = false,
+  canonicalPath = Astro.url.pathname,
+} = Astro.props;
+const canonical = new URL(canonicalPath.replace(/index\.html$/, ''), site.origin).href;
+const socialImage = `${site.origin}/assets/og-image.png`;
+const imageAlt = 'Siddhant Tiwary. Full-time engineer. Always tinkering.';
+const ahrefsEnabled = isProduction && site.analytics.ahrefs.enabled && site.analytics.ahrefs.key !== '';
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="author" content={site.author.name} />
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content={isProduction && !noindex ? 'index, follow, max-image-preview:large' : 'noindex, follow'} />
+  {site.verification.google !== '' && <meta name="google-site-verification" content={site.verification.google} />}
+  {site.verification.bing !== '' && <meta name="msvalidate.01" content={site.verification.bing} />}
+  <meta name="theme-color" content="#f8f9fc" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content={site.title} />
+  <meta property="og:image" content={socialImage} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta name="twitter:creator" content="@tiwary_siddhant" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={socialImage} />
+  <meta name="twitter:image:alt" content={imageAlt} />
+  <title>{title}</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <StructuredData title={title} description={description} canonical={canonical} />
+</head>
+<body data-analytics={ahrefsEnabled ? 'ahrefs' : 'off'}>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header page-wrap"><a class="site-brand" href="/#main" aria-label="Siddhant Tiwary, home"><span class="brand-mark" aria-hidden="true">st.</span><span>Siddhant<br />Tiwary</span></a><nav class="site-nav" aria-label="Primary"><a href="/#blogs">Writing</a><a href="/#projects">Experiments</a><a href="/#about">About</a><a class="nav-contact" href="/#connect">Contact</a></nav></header>
+  <main id="main"><slot /></main>
+  <footer class="site-footer page-wrap"><a href="/#main">Back to top</a><p>Siddhant Tiwary</p></footer>
+  <Analytics />
+</body>
+</html>

@@ -1,0 +1,65 @@
+# Release notes
+
+## Implemented
+
+- Broad personal positioning, existing social identities, real Medium links, and preserved old section anchors.
+- A compact personal notebook, an About link beside the writing invitation, both articles shown directly, and article titles before their artwork on small screens.
+- The planned series is called Harness Decoded; the experience section includes the founding-engineer role from January to April 2026.
+- Public canonical origin, unique page titles/descriptions, Open Graph and X cards, 1200 × 630 share image, and language metadata.
+- Person + WebSite + ProfilePage structured data. Its published-work references point to the actual Medium URLs and dates; the planned series is not marked as published.
+- `src/pages/404.astro` generates the not-found page, excluded from the sitemap and marked `noindex`. Its navigation goes home; its skip link stays on the current page.
+- Typed `sitemap.xml` and `robots.txt` routes preserve discovery URLs; the existing IndexNow verification file remains in `public/`. Development and optimized local HTML are `noindex`; the production homepage is indexable.
+- System fonts, Astro-generated hashed CSS, and native HTML disclosures; no custom homepage JavaScript or server runtime service.
+- Production-only Ahrefs; existing account key retained. Development and optimized local builds contain neither Ahrefs nor a Cloudflare beacon.
+
+## Local migration
+
+The implementation uses Astro 7.4.13, TypeScript 6.0.3, and Bun 1.3.14. `.node-version` pins Node 24.14.1; the minimum is 22.23.4. Ruby and Jekyll are no longer part of the development or build workflow. Homepage content, class names, anchor IDs, native disclosures, and design were preserved while Liquid templates became Astro components and typed data.
+
+The original Jekyll source is backed up outside the website repository.
+
+Use `bun install --frozen-lockfile`, then `bun run dev` for localhost port 4000. `bun run check`, `bun run build`, and `bun run check:site` validate the production output in `dist/`. For an optimized browser preview without analytics, run `bun run build:local`, stop any server already using port 4000, then run `bun run preview:local`. This serves `dist-local/`, built with the `local-preview` mode; it is not a production publication artifact.
+
+The deployment workflow builds and validates `dist/` before uploading it as a GitHub Pages artifact. GitHub Pages now uses the Actions workflow instead of its former branch/Jekyll build. The domain/CNAME, DNS, and existing deployment environment protections are preserved. The release checker rejects localhost links and the local game card in production output; the game sandbox remains outside this repository.
+
+## Analytics choices
+
+Ahrefs already supplies pageviews, UTM attribution, and outbound-link measurement. The site does not send a second custom event for Medium, social, or project links. The former interest-selector and writing-filter events were removed with those controls; there are no custom homepage events to configure. An unavailable or blocked tracker does not interrupt navigation. Outbound article clicks indicate interest, not confirmed reads on Medium.
+
+Cloudflare Web Analytics is optional for browser performance and traffic measurements. Its setup is separate from Ahrefs' publishing attribution. `src/data/site.ts` provides `site.analytics.cloudflare`:
+
+- `mode: 'disabled'`: this source adds no Cloudflare beacon (the current default).
+- `mode: 'automatic'`: this source adds no beacon; use this only after enabling injection in the Cloudflare dashboard.
+- `mode: 'manual'`: adds one module beacon in production only when `token` is nonempty. Enter the **public Web Analytics site token**, not a Cloudflare API token. First select manual snippet installation in Cloudflare; automatic injection must be off.
+
+These modes do not change Cloudflare account settings. Do not combine manual and automatic insertion. After enabling Cloudflare analytics, inspect the final response and browser network panel: one Cloudflare beacon, correct hostname, no script errors. Verify that pageviews appear in the selected dashboard before calling analytics active. No synthetic test traffic was sent to the production analytics account during this local pass.
+
+Use stable campaign links when sharing, for example `?utm_source=linkedin&utm_medium=social&utm_campaign=harness_refund_01`. X uses `utm_source=x`. Use `utm_content` only to distinguish real post variants. Keep internal links clean. This convention is ready for future distribution, not a claim about current traffic.
+
+## Confirmed hosting and next account steps
+
+Public checks on 30 November 2026 showed Cloudflare-proxied DNS and a GitHub Pages origin. The homepage was dynamically served through Cloudflare with `Cache-Control: max-age=600`; static assets were cacheable. The public HTML contained Ahrefs, with no Cloudflare analytics beacon observed in that response.
+
+The live domain stays on GitHub Pages, with the Astro artifact workflow replacing the former Jekyll build. A Cloudflare Pages `_headers` file would not configure the current GitHub Pages origin, so none was added. No R2 bucket or Worker is needed to serve this static portfolio. R2 may later hold larger GIFs/videos, once those assets exist and need a delivery path.
+
+Before a release:
+
+1. Review the changes and run the production checks. The Pages workflow repeats these checks before publishing only `dist/`.
+2. Verify the public canonical URL, HTTPS redirects, robots/sitemap, and metadata. Request indexing in Search Console/Bing only after publication; optional verification meta fields are ready in `src/data/site.ts`.
+3. Choose Cloudflare automatic or manual analytics if desired, then verify the resulting single beacon. Preserve Ahrefs unless deliberately replacing it.
+4. Check real crawler access using Search Console URL Inspection and Cloudflare security events. One command-line client returned 403 while another got 200; this alone does not establish a crawler-wide block. Adjust a specific rule only if a verified crawler is being blocked.
+5. Review browser/edge cache settings on the actual host. Astro-generated CSS uses hashed filenames under `/_astro/`; those files can use long-lived immutable caching when the deployment keeps old references valid. Files copied from `public/`, including the share image and favicon, retain their filenames and need ordinary revalidation or explicit versioning. Do not apply one immutable policy to every asset. Allow HTML to revalidate rather than adding a blanket cache-everything rule.
+6. If adding response headers, configure them at the actual Cloudflare/origin layer and test there. `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin` are reasonable candidates. Test any CSP with both configured analytics providers before enforcing it. No header rules have been applied here.
+
+## Search and agent discoverability
+
+The useful foundation is readable HTML, clear authorship, accurate published-work links, a coherent canonical identity, accessible navigation, and original useful work. `public/llms.txt` is a convenience index; it does not guarantee agent recommendations. Search engines may rewrite snippets, and inclusion is not guaranteed by structured data.
+
+Sources checked for this pass:
+
+- [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+- [Google: ProfilePage structured data](https://developers.google.com/search/docs/appearance/structured-data/profile-page)
+- [Cloudflare: Web Analytics setup](https://developers.cloudflare.com/web-analytics/get-started/)
+- [Cloudflare: Web Analytics FAQ](https://developers.cloudflare.com/web-analytics/faq/)
+- [Cloudflare: default cache behavior](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/)
+- [Ahrefs: tracked events](https://help.ahrefs.com/en/articles/11381932-tracked-events-in-ahrefs-web-analytics)

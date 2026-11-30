@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Writing from '../components/home/Writing.astro';
+import Projects from '../components/home/Projects.astro';
+import About from '../components/home/About.astro';
+import Contact from '../components/home/Contact.astro';
+
+const title = 'Siddhant Tiwary — software engineer and tinkerer';
+const description = 'Siddhant Tiwary — software engineer and tinkerer in Bengaluru. Writing, side projects, and experiments with systems and ideas.';
+---
+<BaseLayout title={title} description={description}>
+  <Hero />
+  <Writing />
+  <Projects />
+  <About />
+  <Contact />
+</BaseLayout>

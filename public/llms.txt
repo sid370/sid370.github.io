@@ -9,13 +9,13 @@
 - LinkedIn: https://www.linkedin.com/in/siddhanttiwary/
 - X: https://x.com/tiwary_siddhant
 - Email: siddhanttiwary30@gmail.com
+- Résumé (PDF): https://siddhanttiwary.xyz/files/siddhant-tiwary-resume.pdf
 
 ## Current work and background
 - Software Engineer, AI at Lyric (April 2026–present).
 - Founding Engineer at a Stealth AI Startup, remote (January–April 2026).
 - Software Engineer, Core Platform at Lyric (March 2025–February 2026).
 - Software Engineer, BankConnect at FinBox (June 2022–March 2025).
-- B.Tech in Computer Science, Vellore Institute of Technology (2018–2022).
 
 ## Published writing
 - Sandboxing Untrusted Code with Bubblewrap (May 2026): https://siddhanttiwary.medium.com/sandboxing-untrusted-code-with-bubblewrap-52ab55d113b1

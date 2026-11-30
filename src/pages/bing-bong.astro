@@ -1,6 +1,7 @@
 ---
 import Analytics from '../components/Analytics.astro';
 import ColorScheme from '../components/ColorScheme.astro';
+import Typography from '../components/Typography.astro';
 import StructuredData from '../components/StructuredData.astro';
 import { site } from '../data/site';
 import { isProduction } from '../lib/environment';
@@ -25,6 +26,7 @@ const ahrefsEnabled = isProduction && site.analytics.ahrefs.enabled && site.anal
   {site.verification.google !== '' && <meta name="google-site-verification" content={site.verification.google} />}
   {site.verification.bing !== '' && <meta name="msvalidate.01" content={site.verification.bing} />}
   <ColorScheme />
+  <Typography />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />

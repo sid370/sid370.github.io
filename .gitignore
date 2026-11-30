@@ -11,3 +11,5 @@ dist-local/
 .env
 .env.*
 !.env.example
+# Fontshare permits website embedding, but not redistribution through a repository.
+/public/fonts/satoshi/

@@ -63,7 +63,7 @@ for file in html_files:
 home = Page((root / 'index.html').read_text())
 if args.production:
     assert 'local-game-title' not in home.ids, 'Local game card published'
-for anchor in ['main','blogs','projects','about','experience','education','connect']:
+for anchor in ['main','blogs','projects','about','experience','connect']:
     assert anchor in home.ids, f'Old anchor lost: {anchor}'
 robots = (root/'robots.txt').read_text().strip()
 if args.production:

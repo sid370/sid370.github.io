@@ -36,8 +36,7 @@
   --art-trace:#7185a9;
   --art-guide:#8492ad;
   --art-target:#50795f;
-  --serif:Georgia,'Times New Roman',serif;
-  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif
+  --serif:Georgia,'Times New Roman',serif
 }
 @supports (color:light-dark(white,black)) {
   :root {

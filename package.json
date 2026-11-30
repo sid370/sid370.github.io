@@ -8,13 +8,14 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "astro dev",
+    "fonts": "python3 scripts/prepare_fonts.py",
+    "dev": "bun run fonts && astro dev",
     "dev:stop": "astro dev stop",
     "dev:status": "astro dev status",
     "check": "astro check",
     "test:game": "node --test external/bing-bong/tests/*.test.mjs",
-    "build": "astro build",
-    "build:local": "astro build --mode local-preview --outDir dist-local",
+    "build": "bun run fonts && astro build",
+    "build:local": "bun run fonts && astro build --mode local-preview --outDir dist-local",
     "preview": "astro preview",
     "preview:local": "astro preview --mode local-preview --outDir dist-local",
     "check:site": "python3 scripts/check_site.py dist --production"

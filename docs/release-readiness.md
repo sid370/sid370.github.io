@@ -10,7 +10,7 @@
 - Person + WebSite + ProfilePage structured data, plus WebPage + VideoGame metadata for bing bong. Its published-work references point to the actual Medium URLs and dates; the planned series is not marked as published.
 - `src/pages/404.astro` generates the not-found page, excluded from the sitemap and marked `noindex`. Its navigation goes home; its skip link stays on the current page.
 - Typed `sitemap.xml` and `robots.txt` routes preserve discovery URLs; the existing IndexNow verification file remains in `public/`. Development and optimized local HTML are `noindex`; the production homepage is indexable.
-- System fonts, Astro-generated hashed assets, native HTML disclosures, and a small TypeScript scroll controller; no server runtime service.
+- Self-hosted Satoshi body text with Georgia headings, Astro-generated hashed assets, native HTML disclosures, and a small TypeScript scroll controller; no server runtime service. Fontshare assets are fetched and checksum-verified during builds, and excluded from Git.
 - Public bing bong route at `/bing-bong/`, including angle/equation modes, arrow-key controls, a fixed board, moving targets on Medium/Hard, 20 seconds per shot to aim on Hard, retries, and challenge links. Original prototype-only design options are excluded.
 - Independent `sid370/bing-bong` source repository, pinned by the `external/bing-bong` Git submodule. The website imports its shared game component while retaining the route, canonical metadata, analytics, and Pages deployment.
 - Production-only Ahrefs; existing account key retained. Development and optimized local builds contain neither Ahrefs nor a Cloudflare beacon.

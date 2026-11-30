@@ -4,8 +4,8 @@
     .cutout { stroke: #f8f9fc; }
     .planet { fill: #264de2; }
     @media (prefers-color-scheme: dark) {
-      .ring { stroke: #eef2f8; }
-      .cutout { stroke: #101722; }
+      .ring { stroke: #ededed; }
+      .cutout { stroke: #0a0a0a; }
       .planet { fill: #9fb5ff; }
     }
   </style>

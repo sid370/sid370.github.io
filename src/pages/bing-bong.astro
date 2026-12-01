@@ -2,6 +2,7 @@
 import Analytics from '../components/Analytics.astro';
 import ColorScheme from '../components/ColorScheme.astro';
 import Typography from '../components/Typography.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import StructuredData from '../components/StructuredData.astro';
 import { site } from '../data/site';
 import { isProduction } from '../lib/environment';
@@ -49,7 +50,7 @@ const ahrefsEnabled = isProduction && site.analytics.ahrefs.enabled && site.anal
   <StructuredData title={title} description={description} canonical={canonical} />
 </head>
 <body data-mode="angle" data-difficulty="easy" data-analytics={ahrefsEnabled ? 'ahrefs' : 'off'}>
-  <Game homeUrl="/" />
+  <Game homeUrl="/"><ThemeToggle slot="header-actions" /></Game>
   <Analytics />
 </body>
 </html>

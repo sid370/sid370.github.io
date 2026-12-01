@@ -1,13 +1,65 @@
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)" data-theme-color="light" />
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" data-theme-color="dark" />
 
 {import.meta.env.DEV && (
   <script is:inline>
-    // Local visual QA only; production always follows the browser preference.
+    // Local visual QA only; never save the query override as a preference.
     const previewScheme = new URLSearchParams(location.search).get('theme-preview');
     if (previewScheme === 'light' || previewScheme === 'dark') {
-      document.documentElement.style.colorScheme = previewScheme;
+      document.documentElement.dataset.themePreview = previewScheme;
     }
   </script>
 )}
+
+<script is:inline>
+  (() => {
+    // Run in the head so a saved choice takes effect before the first paint.
+    if (!CSS.supports('color', 'light-dark(white, black)')) return;
+    const root = document.documentElement;
+    const storageKey = 'siddhant-color-theme';
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const valid = value => value === 'light' || value === 'dark' ? value : null;
+    const readPreference = fallback => {
+      try { return valid(localStorage.getItem(storageKey)); }
+      catch { return fallback; }
+    };
+    let preference = valid(root.dataset.themePreview) || readPreference(null);
+    const current = () => preference || (system.matches ? 'dark' : 'light');
+
+    function applyTheme() {
+      const theme = current();
+      root.style.colorScheme = preference || 'light dark';
+      root.dataset.theme = theme;
+      document.querySelectorAll('[data-theme-color]').forEach(meta => {
+        meta.setAttribute('media', meta.dataset.themeColor === theme ? 'all' : 'not all');
+      });
+      document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+        button.setAttribute('aria-checked', String(theme === 'dark'));
+        button.title = `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`;
+        button.hidden = false;
+      });
+    }
+
+    applyTheme();
+    document.addEventListener('DOMContentLoaded', applyTheme, { once: true });
+    document.addEventListener('click', event => {
+      if (!(event.target instanceof Element) || !event.target.closest('[data-theme-toggle]')) return;
+      preference = current() === 'dark' ? 'light' : 'dark';
+      delete root.dataset.themePreview;
+      try { localStorage.setItem(storageKey, preference); } catch {}
+      applyTheme();
+    });
+    system.addEventListener('change', () => { if (!preference) applyTheme(); });
+    window.addEventListener('storage', event => {
+      if (event.key !== storageKey && event.key !== null) return;
+      preference = valid(root.dataset.themePreview) || valid(event.newValue);
+      applyTheme();
+    });
+    window.addEventListener('pageshow', event => {
+      if (!event.persisted) return;
+      preference = valid(root.dataset.themePreview) || readPreference(preference);
+      applyTheme();
+    });
+  })();
+</script>

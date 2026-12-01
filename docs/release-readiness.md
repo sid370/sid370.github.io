@@ -7,11 +7,13 @@
 - The planned series is called Harness Decoded; the experience section includes the founding-engineer role from January to April 2026.
 - Background includes a direct résumé download at `/files/siddhant-tiwary-resume.pdf`, copied unchanged from the supplied PDF. The education section and its search metadata were removed; Contact now uses the same navigation styling as the other links.
 - Public canonical origin, unique page titles/descriptions, Open Graph and X cards, 1200 × 630 share image, and language metadata.
-- Person + WebSite + ProfilePage structured data, plus WebPage + VideoGame metadata for bing bong. Its published-work references point to the actual Medium URLs and dates; the planned series is not marked as published.
+- Person + WebSite + ProfilePage structured data, plus WebPage + VideoGame metadata for bing bong and a source-linked TechArticle for The Feed project explanation. Published-work references point to the actual Medium URLs and dates; the planned series is not marked as published.
 - `src/pages/404.astro` generates the not-found page, excluded from the sitemap and marked `noindex`. Its navigation goes home; its skip link stays on the current page.
 - Typed `sitemap.xml` and `robots.txt` routes preserve discovery URLs; the existing IndexNow verification file remains in `public/`. Development and optimized local HTML are `noindex`; the production homepage is indexable.
 - Self-hosted Satoshi body text with Georgia headings, Astro-generated hashed assets, native HTML disclosures, and a small TypeScript scroll controller; no server runtime service. Fontshare assets are fetched and checksum-verified during builds, and excluded from Git.
 - Public bing bong route at `/bing-bong/`, including angle/equation modes, arrow-key controls, a fixed board, moving targets on Medium/Hard, 20 seconds per shot to aim on Hard, retries, and challenge links. Original prototype-only design options are excluded.
+- Descriptive game search title, a dedicated 1200 × 630 share card, and a parent-owned HTML explanation of reflection, line-equation placement, and target timing. The card is rendered from a solved Easy puzzle in the pinned physics engine, rather than a fabricated gameplay result. Its SVG source and generator are kept with the site.
+- `/projects/the-feed/` explains the implemented tick/turn flow, per-turn savepoints, invalid reply targets, and admission/transaction limits. It links to a fixed public source revision and the live app. The app itself remains unlisted; this page does not duplicate generated posts or the existing Medium articles. The homepage, sitemap, and Markdown-linked `llms.txt` include the project page.
 - Independent `sid370/bing-bong` source repository, pinned by the `external/bing-bong` Git submodule. The website imports its shared game component while retaining the route, canonical metadata, analytics, and Pages deployment.
 - Production-only Ahrefs; existing account key retained. Development and optimized local builds contain neither Ahrefs nor a Cloudflare beacon.
 
@@ -66,7 +68,7 @@ Before a release:
 
 ## Search and agent discoverability
 
-The useful foundation is readable HTML, clear authorship, accurate published-work links, a coherent canonical identity, accessible navigation, and original useful work. `public/llms.txt` is a convenience index; it does not guarantee agent recommendations. Search engines may rewrite snippets, and inclusion is not guaranteed by structured data.
+The useful foundation is readable HTML, clear authorship, accurate published-work links, a coherent canonical identity, accessible navigation, and original useful work. `public/llms.txt` uses Markdown links as a convenience index; it does not guarantee agent recommendations. Search engines may rewrite snippets, and inclusion is not guaranteed by structured data. The release checker validates four HTML pages (homepage, game, Feed project, and noindex 404), the three sitemap URLs, and the game-specific social image/schema.
 
 Sources checked for this pass:
 

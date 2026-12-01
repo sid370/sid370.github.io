@@ -6,15 +6,18 @@ interface Props {
   title: string;
   description: string;
   canonical: string;
+  image?: string;
 }
 
-const { title, description, canonical } = Astro.props;
+const { title, description, canonical, image = `${site.origin}/assets/og-image.png` } = Astro.props;
 const homeUrl = `${site.origin}/`;
 const authorId = `${homeUrl}#siddhant`;
 const websiteId = `${homeUrl}#website`;
 const isHome = canonical === homeUrl;
 const isGame = canonical === `${homeUrl}bing-bong/`;
+const isFeedProject = canonical === `${homeUrl}projects/the-feed/`;
 const gameId = `${homeUrl}bing-bong/#game`;
+const articleId = `${homeUrl}projects/the-feed/#article`;
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -45,7 +48,7 @@ const structuredData = {
       name: title,
       description,
       isPartOf: { '@id': websiteId },
-      mainEntity: { '@id': isGame ? gameId : authorId },
+      mainEntity: { '@id': isGame ? gameId : isFeedProject ? articleId : authorId },
       ...(isHome ? {
         hasPart: blogs.map((article) => ({
           '@type': 'BlogPosting',
@@ -62,12 +65,30 @@ const structuredData = {
       name: 'bing bong',
       url: canonical,
       description,
+      image,
       genre: ['Puzzle', 'Physics'],
       gamePlatform: 'Web browser',
       playMode: 'SinglePlayer',
       inLanguage: 'en',
       author: { '@id': authorId },
       isAccessibleForFree: true,
+    }] : []),
+    ...(isFeedProject ? [{
+      '@type': 'TechArticle',
+      '@id': articleId,
+      headline: 'The Feed — building an AI social simulation',
+      url: canonical,
+      description,
+      image,
+      inLanguage: 'en',
+      author: { '@id': authorId },
+      mainEntityOfPage: { '@id': `${canonical}#page` },
+      about: {
+        '@type': 'SoftwareSourceCode',
+        name: 'The Feed',
+        codeRepository: 'https://github.com/sid370/the.feed',
+        programmingLanguage: ['Python', 'TypeScript'],
+      },
     }] : []),
   ],
 };

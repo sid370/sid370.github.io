@@ -4,15 +4,16 @@ import ColorScheme from '../components/ColorScheme.astro';
 import Typography from '../components/Typography.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import StructuredData from '../components/StructuredData.astro';
+import GameExplanation from '../components/GameExplanation.astro';
 import { site } from '../data/site';
 import { isProduction } from '../lib/environment';
 import Game from '../../external/bing-bong/src/components/Game.astro';
 
-const title = 'bing bong · Siddhant Tiwary';
-const description = 'Turn and move a paddle to bounce the ball into the target. Play with angles or equations across three difficulty levels.';
+const title = 'bing bong — a browser physics puzzle · Siddhant Tiwary';
+const description = 'Play a free browser physics puzzle: bounce a ball with paddle angles or line equations, then try moving targets and timed shots. Learn how reflection and timing work.';
 const canonical = new URL('/bing-bong/', site.origin).href;
-const socialImage = `${site.origin}/assets/og-image.png`;
-const imageAlt = 'Siddhant Tiwary. Software engineer and tinkerer.';
+const socialImage = `${site.origin}/assets/bing-bong-share.png`;
+const imageAlt = 'bing bong, a browser physics puzzle. A solved ball path reflects off a blue paddle into a green target.';
 const ahrefsEnabled = isProduction && site.analytics.ahrefs.enabled && site.analytics.ahrefs.key !== '';
 ---
 <!DOCTYPE html>
@@ -47,10 +48,17 @@ const ahrefsEnabled = isProduction && site.analytics.ahrefs.enabled && site.anal
   <meta name="twitter:image:alt" content={imageAlt} />
   <title>{title}</title>
   <link rel="icon" type="image/svg+xml" href="/assets/orbit-charcoal.svg" />
-  <StructuredData title={title} description={description} canonical={canonical} />
+  <StructuredData title={title} description={description} canonical={canonical} image={socialImage} />
 </head>
 <body data-mode="angle" data-difficulty="easy" data-analytics={ahrefsEnabled ? 'ahrefs' : 'off'}>
-  <Game homeUrl="/"><ThemeToggle slot="header-actions" /></Game>
+  <div class="hosted-game"><Game homeUrl="/"><ThemeToggle slot="header-actions" /></Game></div>
+  <GameExplanation />
+  <footer><span>Siddhant Tiwary</span></footer>
   <Analytics />
 </body>
 </html>
+
+<style>
+  /* The host adds reading material after play and owns the final page footer. */
+  .hosted-game > :global(footer) { display: none; }
+</style>

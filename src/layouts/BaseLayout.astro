@@ -2,6 +2,7 @@
 import Analytics from '../components/Analytics.astro';
 import ColorScheme from '../components/ColorScheme.astro';
 import Typography from '../components/Typography.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import StructuredData from '../components/StructuredData.astro';
 import { site } from '../data/site';
 import { isProduction } from '../lib/environment';
@@ -61,7 +62,11 @@ const ahrefsEnabled = isProduction && site.analytics.ahrefs.enabled && site.anal
 </head>
 <body data-analytics={ahrefsEnabled ? 'ahrefs' : 'off'}>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><a class="site-brand" href="/#main" aria-label="Siddhant Tiwary, home"><img class="brand-mark" src="/assets/orbit-charcoal.svg" alt="" width="49" height="50" /><span>Siddhant<br />Tiwary</span></a><nav class="site-nav" aria-label="Primary"><a href="/#blogs">Writing</a><a href="/#projects">Experiments</a><a href="/#about">About</a><a href="/#connect">Contact</a></nav></header>
+  <header class="site-header">
+    <a class="site-brand" href="/#main" aria-label="Siddhant Tiwary, home"><img class="brand-mark" src="/assets/orbit-charcoal.svg" alt="" width="49" height="50" /><span>Siddhant<br />Tiwary</span></a>
+    <nav class="site-nav" aria-label="Primary"><a href="/#blogs">Writing</a><a href="/#projects">Experiments</a><a href="/#about">About</a><a href="/#connect">Contact</a></nav>
+    <ThemeToggle />
+  </header>
   <main id="main"><slot /></main>
   <footer class="site-footer page-wrap"><a href="/#main">Back to top</a><p>Siddhant Tiwary</p></footer>
   <Analytics />

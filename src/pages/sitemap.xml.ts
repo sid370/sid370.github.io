@@ -8,6 +8,7 @@ export const GET: APIRoute = () => {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${site.origin}/</loc></url>
   <url><loc>${site.origin}/bing-bong/</loc></url>
+  <url><loc>${site.origin}/projects/the-feed/</loc></url>
 </urlset>
 `;
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });

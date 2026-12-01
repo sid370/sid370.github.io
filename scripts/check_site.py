@@ -62,10 +62,18 @@ for file in html_files:
                 assert url.fragment in target_page.ids, f'Broken anchor {value} in {file}'
 home = Page((root / 'index.html').read_text())
 game = Page((root / 'bing-bong/index.html').read_text())
+feed_project = Page((root / 'projects/the-feed/index.html').read_text())
 assert game.meta('og:url') == origin + '/bing-bong/', 'Game canonical share URL changed'
 assert 'board' in game.ids and 'equation-form' in game.ids, 'Game controls missing'
+assert 'how-the-puzzle-works' in game.ids, 'Readable game explanation missing'
 assert any(a.get('href') == '/bing-bong/' for t,a in home.tags if t == 'a'), 'Homepage game link missing'
-assert any(node.get('@type') == 'VideoGame' for node in game.json[0]['@graph']), 'Game schema missing'
+game_image = origin + '/assets/bing-bong-share.png'
+assert game.meta('og:image') == game_image and game.meta('twitter:image') == game_image, 'Game-specific social card missing'
+assert any(node.get('@type') == 'VideoGame' and node.get('image') == game_image for node in game.json[0]['@graph']), 'Game schema/image missing'
+assert any(a.get('href') == '/projects/the-feed/' for t,a in home.tags if t == 'a'), 'Homepage project explanation link missing'
+assert feed_project.meta('og:url') == origin + '/projects/the-feed/', 'Project canonical share URL changed'
+assert any(node.get('@type') == 'TechArticle' for node in feed_project.json[0]['@graph']), 'Project explanation schema missing'
+assert any(a.get('href') == 'https://charsocial.siddhanttiwary.xyz/' for t,a in feed_project.tags if t == 'a'), 'Project live-app link missing'
 for anchor in ['main','blogs','projects','about','experience','connect']:
     assert anchor in home.ids, f'Old anchor lost: {anchor}'
 robots = (root/'robots.txt').read_text().strip()
@@ -76,9 +84,10 @@ else:
 sitemap = ET.parse(root/'sitemap.xml')
 locations = [el.text for el in sitemap.iter() if el.tag.endswith('loc')]
 assert not any('404' in loc for loc in locations), '404 appeared in sitemap'
-assert locations == [origin + '/', origin + '/bing-bong/'], f'Unexpected sitemap: {locations}'
-png = (root/'assets/og-image.png').read_bytes()
-assert png[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>II', png[16:24]) == (1200,630), 'Share card size incorrect'
+assert locations == [origin + '/', origin + '/bing-bong/', origin + '/projects/the-feed/'], f'Unexpected sitemap: {locations}'
+for name in ['og-image.png', 'bing-bong-share.png']:
+    png = (root/'assets'/name).read_bytes()
+    assert png[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>II', png[16:24]) == (1200,630), f'Share card size incorrect: {name}'
 for private in ['scripts', 'docs', 'README.md', 'Gemfile', 'Gemfile.lock', 'vendor', 'AGENTS.md',
                 'src', 'external', 'node_modules', 'package.json', 'bun.lock', 'astro.config.ts', 'tsconfig.json',
                 '_config.yml', 'index.md', '.git', '.env']:

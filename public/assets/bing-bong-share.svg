@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>bing bong — a browser physics puzzle</title>
+  <desc>A solved Easy puzzle, generated from the game's physics engine: a ball reflects off the paddle into the target.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.5" fill="#d8dde7"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#f8f9fc"/>
+  <g font-family="Satoshi, Arial, sans-serif">
+    <text x="64" y="123" font-size="22" fill="#576374">A browser physics puzzle</text>
+    <text x="60" y="220" font-family="Georgia, serif" font-size="84" fill="#17263b">bing<tspan font-style="italic" fill="#264de2"> bong</tspan></text>
+    <text x="64" y="291" font-size="28" fill="#17263b">Angles, equations,</text>
+    <text x="64" y="332" font-size="28" fill="#17263b">and a moving target.</text>
+    <text x="64" y="411" font-size="21" fill="#576374">Siddhant Tiwary</text>
+    <rect x="520" y="95" width="616" height="433" rx="24" fill="#ffffff" stroke="#d8dde7" stroke-width="2"/>
+    <g transform="translate(548 140) scale(.7)">
+      <rect width="800" height="480" rx="16" fill="url(#dots)"/>
+      <polyline points="125.112,221.165 130.946,221.165 136.779,221.165 142.612,221.165 148.446,221.165 154.279,221.165 160.112,221.165 165.946,221.165 171.779,221.165 177.612,221.165 183.446,221.165 189.279,221.165 195.112,221.165 200.946,221.165 206.779,221.165 212.612,221.165 218.446,221.165 224.279,221.165 230.112,221.165 235.946,221.165 241.779,221.165 247.612,221.165 253.446,221.165 259.279,221.165 265.112,221.165 270.946,221.165 276.779,221.165 282.612,221.165 288.446,221.165 294.279,221.165 300.112,221.165 305.946,221.165 311.779,221.165 317.612,221.165 323.446,221.165 329.279,221.165 335.112,221.165 340.946,221.165 346.779,221.165 352.612,221.165 358.446,221.165 364.279,221.165 370.112,221.165 375.946,221.165 381.779,221.165 387.612,221.165 393.446,221.165 399.279,221.165 405.112,221.165 410.946,221.165 416.779,221.165 418.046,220.691 421.193,217.652 425.389,213.600 429.585,209.548 433.781,205.496 437.977,201.443 442.174,197.391 446.370,193.339 450.566,189.287 454.762,185.235 458.958,181.182 463.154,177.130 467.350,173.078 471.547,169.026 475.743,164.974 479.939,160.922 484.135,156.869 488.331,152.817 492.527,148.765 496.724,144.713 500.920,140.661 505.116,136.609 508.263,133.569" fill="none" stroke="#264de2" stroke-width="4" stroke-dasharray="6 9" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(523.672 118.159)">
+        <circle r="38" fill="#d7ede0"/>
+        <circle r="26" fill="#d7ede0" stroke="#487b59" stroke-width="3"/>
+        <circle r="7" fill="#487b59"/>
+      </g>
+      <g transform="translate(125.112 221.165)">
+        <circle r="23" fill="#e7edff" stroke="#7185b6" stroke-width="2"/>
+        <circle r="12" fill="#17263b"/>
+      </g>
+      <circle cx="423" cy="236" r="88" fill="none" stroke="#7185b6" stroke-width="1.5" stroke-dasharray="4 8"/>
+      <line x1="364.587" y1="259.600" x2="481.413" y2="212.400" stroke="#264de2" stroke-width="14" stroke-linecap="round"/>
+      <circle cx="423" cy="236" r="5" fill="#ffffff"/>
+    </g>
+    <text x="548" y="500" font-size="16" fill="#576374">One solved Easy puzzle</text>
+    <path d="M64 551H1136" stroke="#d8dde7" stroke-width="2"/>
+    <text x="64" y="592" font-size="22" fill="#17263b">siddhanttiwary.xyz/bing-bong</text>
+  </g>
+</svg>
